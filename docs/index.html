@@ -3,9 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="سیمرغ؛ ربات فروشگاهی تلگرام برای فروش خودکار پنل‌ها. راهنمای نصب روی سرور مجازی و هاست cPanel.">
+<meta name="description" content="سیمرغ‌بات ۳.۴.۱؛ ربات فروشگاهی تلگرام برای فروش خودکار پنل‌های پاسارگارد و نکسورا، با پنل مدیریت وب، مینی‌اپ فارسی و بخش نماینده‌ها. راهنمای نصب روی سرور مجازی و هاست cPanel.">
+<meta property="og:title" content="سیمرغ‌بات ۳.۴.۱ | راهنمای نصب و راه‌اندازی">
+<meta property="og:description" content="فروش خودکار پنل در تلگرام؛ چند پنل پاسارگارد و نکسورا، نماینده‌ها، پنل وب و مینی‌اپ فارسی.">
+<meta property="og:image" content="https://raw.githubusercontent.com/vexrondev/Simorgh-Bot/main/assets/simorgh.jpg">
+<link rel="icon" href="https://raw.githubusercontent.com/vexrondev/Simorgh-Bot/main/assets/simorgh.jpg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
 <meta name="theme-color" content="#0b1118">
-<title>سیمرغ | راهنمای نصب و راه‌اندازی</title>
+<title>سیمرغ‌بات ۳.۴.۱ | راهنمای نصب و راه‌اندازی</title>
 <style>
   :root {
     --bg: #0b1118;
@@ -27,11 +33,15 @@
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+    font-family: Vazirmatn, Tahoma, "Segoe UI", Arial, sans-serif;
     font-size: 16px;
     line-height: 1.9;
     color: var(--text);
-    background: var(--bg);
+    background:
+      radial-gradient(900px 480px at 85% -120px, rgba(91,140,255,.16), transparent 65%),
+      radial-gradient(800px 460px at 5% 220px, rgba(45,212,191,.10), transparent 65%),
+      var(--bg);
+    background-attachment: fixed;
     min-height: 100vh;
     overflow-wrap: anywhere;
   }
@@ -43,9 +53,17 @@
 
   /* Header */
   .topbar {
+    position: sticky; top: 12px; z-index: 20;
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 18px 0; border-bottom: 1px solid var(--line);
+    margin-top: 14px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 18px;
+    background: rgba(13,20,30,.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 14px 38px rgba(0,0,0,.32);
   }
+  .brand img { width: 42px; height: 42px; border-radius: 13px; object-fit: cover; box-shadow: 0 8px 24px rgba(91,140,255,.35); }
+  .brand small { display: block; font-size: 12px; font-weight: normal; color: var(--muted); line-height: 1.5; }
+  .toplinks a.dl { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #06121a; font-weight: bold; border-color: transparent; }
+  ::selection { background: rgba(45,212,191,.35); }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; border-radius: 8px; }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: bold; font-size: 19px; }
   .brand .logo {
     width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; font-size: 21px;
@@ -110,11 +128,23 @@
   /* Feature grid */
   .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
   .feature {
-    padding: 20px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line);
-    transition: border-color .2s ease;
+    padding: 20px; border-radius: var(--radius); background: linear-gradient(165deg, #17263a, var(--card)); border: 1px solid var(--line);
+    transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
   }
-  .feature:hover { border-color: rgba(45,212,191,.5); }
-  .feature .icon { font-size: 24px; }
+  .feature:hover { border-color: rgba(45,212,191,.55); transform: translateY(-4px); box-shadow: 0 16px 34px rgba(0,0,0,.3); }
+  .feature .icon {
+    width: 48px; height: 48px; display: grid; place-items: center; border-radius: 15px; font-size: 23px;
+    background: rgba(45,212,191,.1); border: 1px solid rgba(45,212,191,.25);
+  }
+  .newbox {
+    padding: 24px; border-radius: 20px; border: 1px solid rgba(245,196,81,.35);
+    background: radial-gradient(560px 220px at 90% 0%, rgba(245,196,81,.14), transparent 70%), linear-gradient(160deg, #16233a, #0e1725);
+  }
+  .newbox ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px 22px; }
+  .newbox li { margin: 0; padding-inline-start: 26px; position: relative; color: #d7e2f0; font-size: 15px; }
+  .newbox li::before { content: "✦"; position: absolute; inset-inline-start: 2px; color: var(--gold); }
+  @media (max-width: 800px) { .newbox ul { grid-template-columns: minmax(0,1fr); } }
+  
   .feature h4 { margin: 10px 0 6px; font-size: 16px; }
   .feature p { margin: 0; color: var(--muted); font-size: 14px; }
 
@@ -177,6 +207,7 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .feature { transition: none; }
+    .feature:hover { transform: none; }
   }
 </style>
 </head>
@@ -185,49 +216,73 @@
 
 <header class="topbar">
   <div class="brand">
-    <span class="logo">🔮</span>
-    <span>سیمرغ</span>
+    <img src="https://raw.githubusercontent.com/vexrondev/Simorgh-Bot/main/assets/simorgh.jpg" alt="لوگوی سیمرغ‌بات">
+    <span>سیمرغ‌بات<small>نسخه‌ی ۳.۴.۱ · آخرین نسخه</small></span>
   </div>
   <nav class="toplinks" aria-label="پیمایش صفحه">
+    <a href="#features">امکانات</a>
+    <a href="#whatsnew">تازه‌های ۳.۴.۱</a>
     <a href="#server">نصب روی سرور</a>
     <a href="#host">نصب روی هاست</a>
     <a href="#faq">پرسش‌ها</a>
-    <a href="https://t.me/SimorghFree">کانال</a>
+    <a class="dl" href="https://github.com/vexrondev/Simorgh-Bot/releases/tag/v3.4.1">دانلود ۳.۴.۱</a>
   </nav>
 </header>
 
 <section class="hero">
-  <span class="eyebrow">نسخه‌ی ۳.۴.۰ · آخرین نسخه</span>
+  <span class="eyebrow">🚀 نسخه‌ی ۳.۴.۱ منتشر شد · آخرین نسخه</span>
   <h1>سیمرغ؛ ربات فروشگاهی تلگرام برای فروش خودکار پنل‌ها</h1>
-  <p class="lead">فروش پنل بدون دخالت دستی: مشتری از داخل تلگرام خرید می‌کند، پرداخت را انجام می‌دهد و سرویسش را بی‌درنگ دریافت می‌کند. مدیر فروشگاه هم همه‌ی کارها را از همان تلگرام کنترل می‌کند.</p>
+  <p class="lead">فروش پنل بدون دخالت دستی: مشتری از داخل تلگرام یا مینی‌اپ خرید می‌کند، پرداخت را انجام می‌دهد و سرویسش را بی‌درنگ تحویل می‌گیرد. چند پنل پاسارگارد و نکسورا، بخش کامل نماینده‌ها و پنل مدیریت وب، همه در یک ربات.</p>
   <div class="chips">
     <span class="chip">PHP 8.0+</span>
     <span class="chip">MySQL / MariaDB</span>
     <span class="chip">Webhook</span>
     <span class="chip">HTTPS</span>
+    <span class="chip">پاسارگارد + نکسورا / NX</span>
+    <span class="chip">پنل مدیریت وب</span>
     <span class="chip">مجوز MIT</span>
   </div>
   <div class="cta">
-    <a class="btn" href="#server">راهنمای نصب روی سرور</a>
+    <a class="btn" href="https://github.com/vexrondev/Simorgh-Bot/releases/tag/v3.4.1">📥 دانلود نسخه‌ی ۳.۴.۱</a>
+    <a class="btn ghost" href="#server">راهنمای نصب روی سرور</a>
     <a class="btn ghost" href="https://github.com/vexrondev/Simorgh-Bot">مخزن GitHub</a>
   </div>
 </section>
 
 <div class="stats">
   <div class="stat"><b>۱ دستور</b><span>نصب کامل با یک دستور</span></div>
-  <div class="stat"><b>۱۰+</b><span>امکان کاربردی برای مشتری و مدیر</span></div>
+  <div class="stat"><b>چند پنل</b><span>پاسارگارد و نکسورا، هم‌زمان</span></div>
   <div class="stat"><b>۲</b><span>مسیر نصب: سرور یا هاست اشتراکی</span></div>
   <div class="stat"><b>۲۴/۷</b><span>فروش خودکار، شبانه‌روزی</span></div>
 </div>
 
 <h2 id="features">امکانات</h2>
 <div class="grid-3">
-  <div class="feature"><div class="icon">🛒</div><h4>خرید خودکار پنل</h4><p>خرید در بازه‌های ۱، ۲ و ۳ ماهه؛ اطلاعات ورود بلافاصله پس از پرداخت تحویل داده می‌شود.</p></div>
-  <div class="feature"><div class="icon">💰</div><h4>کیف پول و تأیید رسید</h4><p>شارژ کیف پول با ارسال رسید و تأیید مدیر. هر رسید فقط یک‌بار اعتبار دارد.</p></div>
+  <div class="feature"><div class="icon">🛒</div><h4>خرید و تحویل خودکار</h4><p>هر محصول به پنل مشخصی وصل است؛ خرید کیف‌پولی و مینی‌اپ بلافاصله پس از پرداخت تحویل داده می‌شود.</p></div>
+  <div class="feature"><div class="icon">🧩</div><h4>چند پنل هم‌زمان</h4><p>پشتیبانی از چند پنل پاسارگارد و نکسورا / NX در کنار فروش دستی، با مدیریت جداگانه‌ی هر پنل.</p></div>
+  <div class="feature"><div class="icon">👑</div><h4>بخش نماینده‌ها</h4><p>تمدید، افزایش حجم، سقف کاربر، بازنشانی رمز، تعلیق و حذف نماینده؛ در ربات و پنل وب.</p></div>
+  <div class="feature"><div class="icon">🖥️</div><h4>پنل مدیریت وب</h4><p>مدیریت کاربران، سفارش‌ها، محصولات و نماینده‌ها از مرورگر، با قالب‌های متنوع و قابل انتخاب.</p></div>
+  <div class="feature"><div class="icon">📱</div><h4>مینی‌اپ فارسی</h4><p>رابط بازطراحی‌شده‌ی کاملاً فارسی با حالت روشن و تاریک و بخش «برندینگ و لودینگ» برای لوگو و صفحه‌ی شروع.</p></div>
+  <div class="feature"><div class="icon">💰</div><h4>کیف پول و تأیید رسید</h4><p>شارژ کیف پول با ارسال رسید و تأیید مدیر؛ جلوگیری از خرید، شارژ و رسید تکراری.</p></div>
   <div class="feature"><div class="icon">🎁</div><h4>تست رایگان</h4><p>سهمیه‌ی قابل تنظیم برای جذب مشتری جدید، با امکان فعال یا غیرفعال کردن از پنل مدیریت.</p></div>
   <div class="feature"><div class="icon">👥</div><h4>زیرمجموعه‌گیری</h4><p>هر کاربر دعوت‌شده، پاداش معرف خود را به همراه دارد؛ رشد فروشگاه با دوستان شما.</p></div>
   <div class="feature"><div class="icon">📣</div><h4>ارسال همگانی</h4><p>ارسال پیام به همه‌ی کاربران با نمایش درصد پیشرفت، و عضویت اجباری در کانال برای حفظ مخاطب.</p></div>
-  <div class="feature"><div class="icon">📱</div><h4>مینی‌اپ فارسی</h4><p>رابط کاربری کاملاً فارسی، با حالت روشن و تاریک و تجربه‌ای روان روی موبایل.</p></div>
+</div>
+
+<h2 id="whatsnew">تازه‌های نسخه‌ی ۳.۴.۱</h2>
+<div class="newbox">
+  <ul>
+    <li>چند پنل پاسارگارد و نکسورا / NX، در کنار فروش دستی</li>
+    <li>اتصال هر محصول به پنل مشخص و تحویل خودکار خریدها</li>
+    <li>بخش کامل «نماینده‌ها» در ربات و پنل وب</li>
+    <li>نام کاربری نمایندگی: تصادفی، دلخواه مشتری یا انتخاب مشتری</li>
+    <li>تمدید نماینده روی همان حساب، همراه با یادآوری انقضا</li>
+    <li>پنل مدیریت تحت وب کامل</li>
+    <li>بازطراحی مینی‌اپ و بخش «برندینگ و لودینگ»</li>
+    <li>بهبود امنیت پرداخت و جلوگیری از تراکنش تکراری</li>
+    <li>مهاجرت خودکار پایگاه‌داده هنگام به‌روزرسانی، بدون حذف اطلاعات</li>
+    <li>لینک‌های ثابت گزارش باگ و کانال سیمرغ</li>
+  </ul>
 </div>
 
 <h2 id="requirements">پیش‌نیازها</h2>
@@ -343,7 +398,7 @@
   </div>
   <div class="step">
     <h4><span class="n">۲</span> دریافت فایل‌ها</h4>
-    <p>آخرین فایل <span class="ltr">SimorghBot-X.Y.Z.zip</span> را از بخش <span class="ltr">Releases</span> در GitHub دانلود کنید.</p>
+    <p>فایل <a href="https://github.com/vexrondev/Simorgh-Bot/releases/tag/v3.4.1"><span class="ltr">SimorghBot-3.4.1.zip</span></a> را از ریلیز نسخه‌ی ۳.۴.۱ در GitHub دانلود کنید.</p>
   </div>
   <div class="step">
     <h4><span class="n">۳</span> استخراج در هاست</h4>
@@ -373,17 +428,22 @@
   <p>روی سرور نه؛ نصب‌کننده‌ی سرور پایگاه‌داده و کاربر اختصاصی را خودکار می‌سازد. روی هاست cPanel باید آن‌ها را خودتان بسازید.</p>
 </details>
 <details>
+  <summary>از نسخه‌ی قبلی چطور به ۳.۴.۱ به‌روزرسانی کنم؟</summary>
+  <p>روی سرور از منوی <span class="ltr">simorgh</span> گزینه‌ی 3 را بزنید؛ تنظیمات پشتیبان‌گیری می‌شود و پایگاه‌داده خودکار و بدون حذف اطلاعات به نسخه‌ی جدید مهاجرت می‌کند. روی هاست، فایل‌های نسخه‌ی جدید را جایگزین کنید و فایل‌های <span class="ltr">config.php</span> و <span class="ltr">installed.lock</span> خودتان را نگه دارید.</p>
+</details>
+<details>
   <summary>آیا می‌توانم ربات را کامل حذف کنم؟</summary>
   <p>بله. روی سرور گزینه‌ی 2 منوی <span class="ltr">simorgh</span> را انتخاب کنید. روی هاست، پوشه‌ی <span class="ltr">SimorghBot</span> و پایگاه‌داده‌ی آن را حذف کنید.</p>
 </details>
 
 <footer>
   <div class="links">
+    <a href="https://github.com/vexrondev/Simorgh-Bot/releases/tag/v3.4.1">دانلود ۳.۴.۱</a>
     <a href="https://t.me/SimorghFree">کانال سیمرغ</a>
-    <a href="https://t.me/SimorghBotGroup">گروه پشتیبانی</a>
+    <a href="https://t.me/SimorghBotGroup">گروه گزارش باگ</a>
     <a href="https://github.com/vexrondev/Simorgh-Bot">GitHub</a>
   </div>
-  <p>سیمرغ همیشه ناظر است · مجوز MIT</p>
+  <p>سیمرغ‌بات نسخه‌ی ۳.۴.۱ · سیمرغ همیشه ناظر است · مجوز MIT</p>
 </footer>
 
 </div>
