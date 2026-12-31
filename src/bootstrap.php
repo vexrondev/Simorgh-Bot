@@ -1,38 +1,47 @@
 <?php
 /**
- * هسته‌ی برنامه: تنظیمات، اتصال دیتابیس (MySQL) و توابع کمکی.
+ * هسته‌ی برنامه: تنظیمات، اتصال به پایگاه‌داده‌ی MySQL و توابع کمکی.
  */
 declare(strict_types=1);
 
 define('SB_ROOT', dirname(__DIR__));
-define('SB_VERSION', '3.4.0');
-const MINIAPP_VERSION = '3.4.0';
-define('REF_REWARD', 10000);       // پاداش هر دعوت موفق (تومان)
+define('SB_VERSION', '3.4.1');
+const MINIAPP_VERSION = '3.4.1';
+define('REF_REWARD', 10000);       // مبلغ پیش‌فرض پاداش دعوت، به تومان
 define('MAX_UPLOAD_BYTES', 2 * 1024 * 1024);
 
-/** مقدار یک تنظیم از config.php را برمی‌گرداند. */
+/** مقدار یک تنظیم را از config.php برمی‌گرداند. */
 function cfg(string $key, $default = null)
 {
     static $config = null;
     if ($config === null) {
         $file = SB_ROOT . '/config.php';
-        $config = is_file($file) ? (require $file) : [];
+        $loaded = is_file($file) ? (require $file) : [];
+        $config = is_array($loaded) ? $loaded : [];
     }
     return $config[$key] ?? $default;
 }
 
-/** آیا نصب انجام شده است؟ (قفل نصب وجود دارد) */
+/** بررسی انجام شدن نصب از روی فایل تنظیمات یا قفل نصب. */
 function is_installed(): bool
 {
-    return is_file(SB_ROOT . '/config.php') && is_file(SB_ROOT . '/installed.lock');
+    // وجود config یا قفل نصب یعنی ربات نصب شده است و نصب‌کننده دوباره اجرا نمی‌شود.
+    return is_file(SB_ROOT . '/config.php') || is_file(SB_ROOT . '/installed.lock');
 }
 
-/** اتصال PDO به MySQL (یک‌بار در هر درخواست). */
+/** اتصال PDO به MySQL؛ در هر درخواست فقط یک بار ساخته می‌شود. */
 function db(): PDO
 {
     static $pdo = null;
     if ($pdo === null) {
-        $dsn = 'mysql:host=' . cfg('db_host') . ';dbname=' . cfg('db_name') . ';charset=utf8mb4';
+        $dbHost = (string) cfg('db_host');
+        $dbPort = (int) cfg('db_port', 0);
+        if ($dbPort <= 0 && preg_match('/^(.+):(\d{1,5})$/', $dbHost, $hm) === 1) {
+            $dbHost = $hm[1];
+            $dbPort = (int) $hm[2];
+        }
+        $dsn = 'mysql:host=' . $dbHost . ($dbPort > 0 && $dbPort <= 65535 ? ';port=' . $dbPort : '')
+            . ';dbname=' . cfg('db_name') . ';charset=utf8mb4';
         $pdo = new PDO($dsn, cfg('db_user'), cfg('db_pass'), [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
@@ -76,15 +85,35 @@ function setting_set(string $key, string $value): void
     q('INSERT INTO settings (k, v) VALUES (?, ?) ON DUPLICATE KEY UPDATE v = VALUES(v)', [$key, $value]);
 }
 
-/** وضعیت گفتگوی هر کاربر (مثلاً «منتظر مبلغ شارژ هستم»). */
+/** وضعیت گفت‌وگوی هر کاربر، مثل انتظار برای مبلغ شارژ؛ این وضعیت‌ها پس از دو ساعت منقضی می‌شوند. */
 function state_get(int $uid, string $name): string
 {
-    return setting_get('st:' . $uid . ':' . $name, '');
+    $value = setting_get('st:' . $uid . ':' . $name, '');
+    if ($value === '') {
+        return '';
+    }
+    $ts = (int) setting_get('st:' . $uid . ':' . $name . '_ts', '0');
+    if ($ts <= 0) {
+        // برای وضعیت قدیمیِ بدون زمان ثبت، مهلت انقضا از همین لحظه حساب می‌شود.
+        setting_set('st:' . $uid . ':' . $name . '_ts', (string) time());
+        return $value;
+    }
+    if ($ts < time() - 7200) {
+        state_set($uid, $name, '');
+        return '';
+    }
+    return $value;
 }
 
 function state_set(int $uid, string $name, string $value = ''): void
 {
+    if ($value === '') {
+        q('DELETE FROM settings WHERE k IN (?, ?)',
+            ['st:' . $uid . ':' . $name, 'st:' . $uid . ':' . $name . '_ts']);
+        return;
+    }
     setting_set('st:' . $uid . ':' . $name, $value);
+    setting_set('st:' . $uid . ':' . $name . '_ts', (string) time());
 }
 
 function clear_states(int $uid): void
@@ -102,23 +131,23 @@ function new_id(string $prefix): string
     return $prefix . bin2hex(random_bytes(6));
 }
 
-/** ارقام فارسی با جداکننده‌ی هزارگان فارسی (بدون پسوند واحد). */
+/** قالب‌بندی عدد برای نمایش؛ جداکننده‌ی هزارگان دارد و واحدی به آن اضافه نمی‌شود. */
 function fa(string $s): string
 {
-    return $s; // ارقام لاتین خوانا هستند؛ تابع برای سازگاری با کدهای قدیمی نگه داشته شده است
+    return $s; // ارقام لاتین در پیام‌ها خواناترند؛ این تابع برای سازگاری با کدهای قبلی نگه داشته شده است.
 }
 
 function money($amount): string
 {
-    return number_format((int) $amount, 0, '.', ',');
+    return number_format(is_numeric($amount) ? (int) $amount : 0, 0, '.', ',');
 }
 
 function h($text): string
 {
-    return htmlspecialchars((string) $text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    return htmlspecialchars(is_scalar($text) ? (string) $text : '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
-/** ارقام فارسی و عربی را به لاتین تبدیل می‌کند. */
+/** ارقام فارسی و عربی را به رقم لاتین تبدیل می‌کند. */
 function normalize_digits(string $s): string
 {
     $map = [];
@@ -136,6 +165,6 @@ function json_out($data, int $status = 200): void
     http_response_code($status);
     header('Content-Type: application/json; charset=utf-8');
     header('Cache-Control: no-store');
-    echo json_encode($data, JSON_UNESCAPED_UNICODE);
+    echo json_encode($data, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
     exit;
 }

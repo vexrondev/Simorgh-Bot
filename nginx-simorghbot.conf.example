@@ -1,0 +1,21 @@
+# SimorghBot — nginx deny rules (equivalent of the shipped .htaccess)
+# .htaccess only works on Apache. On nginx, add this inside your server {} block
+# (adjust /SimorghBot to the path where the bot is installed, or remove the prefix
+# if the bot lives at the document root), then reload nginx.
+# Without these rules, config.php, install-key.txt, src/ and storage/ may be
+# readable from the web.
+
+location ~ ^/SimorghBot/(src|storage)/ {
+    deny all;
+    return 404;
+}
+
+location ~* ^/SimorghBot/.*(config\.php.*|install-key\.txt|installed\.lock|\.env.*|\.(sql|gz|zip|tar|tgz|log|bak|tmp|ini|env|swp|swo|orig|save|new|restore|md)|~)$ {
+    deny all;
+    return 404;
+}
+
+location ~ /\.(?!well-known) {
+    deny all;
+    return 404;
+}

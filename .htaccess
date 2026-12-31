@@ -7,13 +7,14 @@ RewriteEngine On
 # (DirectoryMatch در .htaccess مجاز نیست و می‌تواند خطای HTTP 500 ایجاد کند.)
 RewriteRule ^(?:src|storage|\.git)(?:/|$) - [F,L,NC]
 
-# /api/me  ->  api.php?r=me
-RewriteRule ^api/(.*)$ api.php?r=$1 [QSA,L]
-
-# فایل‌های حساس قابل دانلود نباشند
-<FilesMatch "^(config\.php|installed\.lock)$">
+# فایل‌های حساس در هر پوشه‌ای قابل دانلود نباشند:
+# تنظیمات و نسخه‌های موقت آن، کلید راه‌اندازی، قفل نصب، env، پشتیبان و لاگ
+<FilesMatch "(?i)^(config\.php.*|install-key\.txt|installed\.lock|\.env.*|.*\.(sql|gz|zip|tar|tgz|md|log|bak|tmp|ini|env|swp|swo|orig|save|new|restore)|.*~|\.#.*)$">
     Require all denied
 </FilesMatch>
+
+# /api/me  ->  api.php?r=me
+RewriteRule ^api/(.*)$ api.php?r=$1 [QSA,L]
 
 # ---------- امنیت ----------
 <IfModule mod_headers.c>
@@ -25,7 +26,3 @@ RewriteRule ^api/(.*)$ api.php?r=$1 [QSA,L]
     php_flag display_errors off
     php_flag expose_php off
 </IfModule>
-# فایل‌های داخلی، پشتیبان‌ها و لاگ‌ها هرگز قابل دانلود نباشند
-<FilesMatch "\.(sql|gz|md|log|bak|tmp|ini|env|zip|tar)$">
-    Require all denied
-</FilesMatch>

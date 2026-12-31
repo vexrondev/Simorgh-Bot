@@ -1,652 +1,1961 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-theme="obsidian">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#0b0e18" id="themeMeta">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11100f" id="themeMeta">
+<meta name="referrer" content="no-referrer">
 <title>__STORE_NAME__</title>
-<link rel="icon" href="assets/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/png;base64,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">
+<link href="assets/vazirmatn.css" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{--bg:#0b0e18;--card:#141829;--card2:#1b2135;--line:#232a40;--text:#eef1f8;--muted:#8d97b3;--accent:#4f7cff;--accent2:#3b5fe0;--ok:#34c58a;--warn:#e9a33a;--bad:#f06a6a;--info:#62a8f5;--r:18px;color-scheme:dark}
-html[data-theme="light"]{--bg:#f3f5fb;--card:#ffffff;--card2:#f0f3fa;--line:#e3e8f2;--text:#131a2e;--muted:#67708a;color-scheme:light}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
-body{font-family:Vazirmatn,Tahoma,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.7;overflow:hidden;font-variant-numeric:tabular-nums}
-button,input,textarea{font:inherit;color:inherit;background:none;border:0}
-button{cursor:pointer}
-svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
-.ltr{direction:ltr;unicode-bidi:isolate;text-align:left}
-#app{position:fixed;inset:0;display:flex;flex-direction:column}
-header{display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 12px) 18px 8px}
-.brand{display:flex;align-items:center;gap:11px;flex:1;min-width:0}
-.brand img{width:38px;height:38px;border-radius:50%;flex:0 0 auto}
-.brand b{font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.iconbtn{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line)}
-main{flex:1;overflow-y:auto;padding:6px 18px calc(100px + env(safe-area-inset-bottom,0px));scrollbar-width:none}
-main::-webkit-scrollbar{display:none}
-.view{display:none}
-.view.on{display:block}
-.sec{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 10px;font-size:14px;font-weight:700}
-.sec a{color:var(--accent);font-size:13px;font-weight:600;cursor:pointer}
-.hero{position:relative;overflow:hidden;border-radius:var(--r);padding:22px 20px;color:#fff;background:linear-gradient(135deg,#4f5bff 0%,#3b7cff 55%,#2fb3ff 100%);box-shadow:0 18px 34px -18px rgba(60,100,255,.7)}
-.hero::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.1);left:-70px;bottom:-110px}
-.hero .lbl{font-size:13px;opacity:.9;position:relative;z-index:1}
-.hero .amt{display:flex;align-items:baseline;gap:6px;margin:6px 0 18px;position:relative;z-index:1}
-.hero .amt b{font-size:32px;font-weight:700;letter-spacing:.3px}
-.hero .amt span{font-size:14px;opacity:.9}
-.hero .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative;z-index:1}
-.hbtn{height:44px;border-radius:13px;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px}
-.hbtn.light{background:#fff;color:#2440a8}
-.hbtn.glass{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.3)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 10px;text-align:center}
-.stat svg{width:20px;height:20px;color:var(--accent);margin:0 auto 6px;display:block}
-.stat b{display:block;font-size:18px;font-weight:700}
-.stat span{color:var(--muted);font-size:12px}
-.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.qa{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 4px 12px;text-align:center;font-size:12px;font-weight:600}
-.qa svg{color:var(--accent);margin:0 auto 7px;display:block}
-.list{display:flex;flex-direction:column;gap:10px}
-.item{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:13px 14px;width:100%;text-align:right}
-.ico{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:var(--card2);color:var(--accent);flex:0 0 auto}
-.txt{flex:1;min-width:0}
-.txt .t{display:block;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.txt .s{display:block;color:var(--muted);font-size:12px}
-.side{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:0 0 auto}
-.amount{font-weight:700;font-size:14px;white-space:nowrap}
-.amount.pos{color:var(--ok)}
-.tag{font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap}
-.tag.ok{background:rgba(52,197,138,.15);color:var(--ok)}
-.tag.warn{background:rgba(233,163,58,.16);color:var(--warn)}
-.tag.bad{background:rgba(240,106,106,.15);color:var(--bad)}
-.tag.info{background:rgba(98,168,245,.16);color:var(--info)}
-.tag.mute{background:var(--card2);color:var(--muted)}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:14px}
-.seg button{padding:9px 4px;border-radius:10px;color:var(--muted);font-weight:700;font-size:13px}
-.seg button.on{background:var(--accent);color:#fff}
-.prod{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:15px;width:100%;text-align:right}
-.prod .nm{font-weight:700;font-size:15px;line-height:1.6}
-.prod .meta{color:var(--muted);font-size:12.5px}
-.prod .foot{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding-top:12px;border-top:1px solid var(--line)}
-.prod .price{font-weight:800;font-size:17px}
-.prod .price small{font-size:12px;color:var(--muted);font-weight:500;margin-right:4px}
-.prod .go{color:var(--accent);font-weight:700;font-size:13px}
-.empty{text-align:center;color:var(--muted);padding:34px 12px;font-size:13px}
-.empty svg{width:32px;height:32px;margin:0 auto 10px;display:block;opacity:.7}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
-.profile{display:flex;align-items:center;gap:14px;padding:18px}
-.avatar{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:var(--card2);border:1px solid var(--line);flex:0 0 auto;color:var(--muted)}
-.avatar img{width:100%;height:100%;object-fit:cover}
-.profile .nm{font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.profile .sub{color:var(--muted);font-size:13px}
-.row{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;text-align:right}
-.row+.row{border-top:1px solid var(--line)}
-.row .lbl{flex:1;font-weight:600}
-.row .val{color:var(--muted);font-size:13px;direction:ltr;unicode-bidi:isolate}
-.row .chev{color:var(--muted);width:18px;height:18px}
-.copy{display:flex;align-items:center;gap:8px;padding:11px 14px;background:var(--card2);border-radius:12px;margin:0 16px 16px;color:var(--muted);font-size:12px;direction:ltr;text-align:left;word-break:break-all;width:calc(100% - 32px)}
-.copy span{flex:1}
-.switch{width:42px;height:25px;border-radius:999px;background:var(--line);position:relative;flex:0 0 auto;transition:.2s}
-.switch::after{content:"";position:absolute;top:3px;right:3px;width:19px;height:19px;border-radius:50%;background:#fff;transition:.2s}
-html[data-theme="dark"] .switch{background:var(--accent)}
-html[data-theme="dark"] .switch::after{right:20px}
-nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 8px calc(env(safe-area-inset-bottom,0px) + 10px);background:var(--card);border-top:1px solid var(--line)}
-nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;color:var(--muted);font-size:11px;font-weight:600}
-nav button.on{color:var(--accent)}
-nav button svg{width:21px;height:21px}
-.scrim{position:fixed;inset:0;background:rgba(4,6,14,.6);display:none;align-items:flex-end;justify-content:center;z-index:50}
-.scrim.on{display:flex}
-.sheet{width:100%;max-width:560px;max-height:88vh;overflow-y:auto;background:var(--card);border-radius:24px 24px 0 0;padding:12px 20px calc(env(safe-area-inset-bottom,0px) + 22px);animation:up .22s ease}
-@keyframes up{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
-.grab{width:38px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 14px}
-.sheet h3{font-size:17px;font-weight:700}
-.sheet .sub{color:var(--muted);font-size:13px;margin:4px 0 16px}
-.kvs{background:var(--card2);border-radius:var(--r);padding:4px 14px;margin-bottom:14px}
-.kv{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px}
-.kv:last-child{border-bottom:0}
-.kv span{color:var(--muted)}
-.kv b{font-weight:700}
-.field{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:13px 15px;outline:none;margin-bottom:12px;font-size:15px}
-.field:focus{border-color:var(--accent)}
-textarea.field{min-height:120px;resize:vertical}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:14px;font-weight:700;font-size:15px;background:var(--card2);border:1px solid var(--line);width:100%}
-.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
-.btn:disabled{opacity:.45}
-.btn+.btn{margin-top:10px}
-.file{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:14px;border:1px dashed var(--line);color:var(--muted);cursor:pointer;margin-bottom:12px;font-size:13.5px}
-.note{padding:12px 14px;border-radius:14px;background:rgba(233,163,58,.12);color:var(--warn);font-size:13px;margin-bottom:12px}
-details.faq{padding:13px 16px}
-details.faq+details.faq{border-top:1px solid var(--line)}
-details.faq summary{font-weight:700;cursor:pointer;list-style:none}
-details.faq summary::-webkit-details-marker{display:none}
-details.faq p{color:var(--muted);font-size:13px;margin-top:8px;white-space:pre-wrap}
-.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);opacity:0;background:var(--text);color:var(--bg);padding:10px 18px;border-radius:14px;font-size:13px;font-weight:700;transition:.2s;pointer-events:none;z-index:99;max-width:90vw;text-align:center}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-.splash{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;z-index:100;transition:opacity .3s}
-.splash.off{opacity:0;pointer-events:none}
-.spin{width:30px;height:30px;border-radius:50%;border:2.5px solid var(--line);border-top-color:var(--accent);animation:sp .8s linear infinite}
-@keyframes sp{to{transform:rotate(360deg)}}
-.codebox{display:flex;gap:8px;align-items:center;margin-bottom:4px}.codebox .field{flex:1;margin:0}.codebox .btn{width:auto;padding:0 18px;height:48px;margin:0}
-.kv-stack{flex-direction:column;align-items:stretch;gap:6px}.kv-stack .val{font-size:14px;font-weight:700;color:var(--text)}
+/* ================================================================
+   THEMES
+   ================================================================ */
+:root { --radius: 16px; --font: "Vazirmatn", Tahoma, system-ui, sans-serif; --shadow-sm: 0 2px 8px rgba(0,0,0,.08); --shadow-md: 0 8px 24px -12px rgba(0,0,0,.25); --shadow-lg: 0 20px 40px -20px rgba(0,0,0,.45); color-scheme: dark; }
+html[data-theme="obsidian"] { --bg:#11100f; --surface:#1c1a17; --raised:#29251f; --ink:#f5f0e7; --muted:#aaa397; --accent:#c9a66b; --accent2:#ead3a3; --line:rgba(245,240,231,.08); --success:#5fb880; --warn:#e9a33a; --danger:#e87068; --info:#62a8f5; }
+html[data-theme="nebula"]  { --bg:#100d20; --surface:#1b1630; --raised:#292044; --ink:#f8f4ff; --muted:#a99cbe; --accent:#a78bfa; --accent2:#e2a7ff; --line:rgba(248,244,255,.08); --success:#5fb880; --warn:#e9a33a; --danger:#e87068; --info:#62a8f5; }
+html[data-theme="vortex"]  { --bg:#101514; --surface:#1a211f; --raised:#26312c; --ink:#eff8f1; --muted:#91a49a; --accent:#b8f36c; --accent2:#ddffad; --line:rgba(239,248,241,.08); --success:#5fb880; --warn:#e9a33a; --danger:#e87068; --info:#62a8f5; }
+html[data-theme="aether"]  { --bg:#f2f5f9; --surface:#ffffff; --raised:#eaf0f7; --ink:#19263a; --muted:#67738a; --accent:#316fe8; --accent2:#78aaff; --line:rgba(25,38,58,.09); --success:#2b9f6c; --warn:#c77d12; --danger:#d9534f; --info:#2a7ad4; color-scheme: light; }
+html[data-theme="nexus"]   { --bg:#0b1222; --surface:#121e33; --raised:#1b2b46; --ink:#f2f6ff; --muted:#91a1bd; --accent:#5b8cff; --accent2:#8fc2ff; --line:rgba(242,246,255,.08); --success:#5fb880; --warn:#e9a33a; --danger:#e87068; --info:#62a8f5; }
+
+/* ================================================================
+   BASE
+   ================================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html, body { min-height: 100%; }
+body { font-family: var(--font); background: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.7; overflow-x: hidden; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; transition: background .3s, color .3s; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse at 85% 0%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 55%); }
+button, input, textarea { font: inherit; color: inherit; background: none; border: 0; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .55; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+.ltr { direction: ltr; unicode-bidi: isolate; text-align: left; }
+.muted { color: var(--muted); font-size: 11.5px; }
+::-webkit-scrollbar { width: 0; height: 0; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ================================================================
+   SPLASH / LOCK / ERROR
+   ================================================================ */
+.splash { position: fixed; inset: 0; z-index: 300; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 28px 20px; text-align: center; transition: opacity .3s; background: linear-gradient(160deg,#101827,#0a0f1b); color: #f1f5f9; }
+.splash.light { background: linear-gradient(160deg,#ffffff,#eef2f7); color: #0f172a; }
+@media (prefers-color-scheme: light) { .splash.auto { background: linear-gradient(160deg,#ffffff,#eef2f7); color: #0f172a; } }
+.splash img { width: 132px; height: 132px; object-fit: contain; border-radius: 28px; }
+.splash-title { font-size: 17px; font-weight: 800; line-height: 1.9; }
+.splash-sub { font-size: 12.5px; opacity: .7; }
+.splash-anim { height: 26px; display: flex; align-items: center; justify-content: center; gap: 7px; }
+.splash-anim .dot { width: 9px; height: 9px; border-radius: 50%; background: #0ea5e9; animation: splashBounce 1s infinite; }
+.splash-anim .dot:nth-child(2) { animation-delay: .15s; } .splash-anim .dot:nth-child(3) { animation-delay: .3s; }
+.splash-anim .spin { width: 30px; height: 30px; border-radius: 50%; border: 3px solid rgba(14,165,233,.25); border-top-color: #0ea5e9; animation: splashSpin .8s linear infinite; }
+.splash-anim .pulse { width: 16px; height: 16px; border-radius: 50%; background: #0ea5e9; animation: splashPulse 1.1s ease-in-out infinite; }
+.splash-anim .bar { width: 150px; height: 6px; border-radius: 99px; background: rgba(14,165,233,.2); overflow: hidden; }
+.splash-anim .bar i { display: block; height: 100%; width: 40%; border-radius: 99px; background: linear-gradient(90deg,#0284c7,#22d3ee); animation: splashBar 1.2s ease-in-out infinite; }
+@keyframes splashBounce { 0%,100% { transform: translateY(0); opacity: .5; } 50% { transform: translateY(-8px); opacity: 1; } }
+@keyframes splashSpin { to { transform: rotate(360deg); } }
+@keyframes splashPulse { 0%,100% { transform: scale(1); opacity: .6; } 50% { transform: scale(1.7); opacity: 1; } }
+@keyframes splashBar { 0% { transform: translateX(160%); } 100% { transform: translateX(-260%); } }
+.splash.off { opacity: 0; pointer-events: none; }
+.spin { width: 32px; height: 32px; border-radius: 50%; border: 2.5px solid var(--line); border-top-color: var(--accent); animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.lock { position: fixed; inset: 0; z-index: 250; display: grid; place-items: center; padding: 24px; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.lock-card { max-width: 360px; width: 100%; text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 28px 22px; box-shadow: var(--shadow-lg); }
+.lock-card h2 { font-size: 17px; font-weight: 800; margin-bottom: 8px; }
+.lock-card p { color: var(--muted); font-size: 12.5px; line-height: 1.9; }
+.errorbox { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: color-mix(in srgb, var(--danger) 10%, transparent); border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent); color: var(--danger); border-radius: 14px; padding: 14px 16px; margin-bottom: 18px; font-size: 12.5px; }
+.errorbox .btn { width: auto; height: 36px; padding: 0 14px; font-size: 12px; }
+
+/* ================================================================
+   LAYOUT
+   ================================================================ */
+.app { max-width: 1120px; margin: 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 18px) 16px calc(112px + env(safe-area-inset-bottom, 0px)); }
+.view { display: none; }
+.view.active { display: block; animation: fadeIn .3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.logo { width: 46px; height: 46px; flex: none; border-radius: 15px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow-sm); background: #05070f; }
+.logo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.brand-text { min-width: 0; }
+.brand-text b { display: block; font-size: 16px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tools { display: flex; gap: 8px; align-items: center; flex: none; }
+.tool { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 13px; width: 42px; height: 42px; display: grid; place-items: center; transition: transform .2s; }
+.tool:active { transform: scale(.94); }
+.tool svg { transition: transform .4s ease; }
+.tool:active svg { transform: rotate(180deg) scale(.8); }
+.user { display: flex; align-items: center; gap: 10px; padding: 5px 12px 5px 5px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); cursor: pointer; transition: transform .2s; max-width: 170px; }
+.user:active { transform: scale(.98); }
+.user-text { min-width: 0; }
+.user-text b { display: block; font-size: 12px; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.user-text small { font-size: 10px; color: var(--muted); }
+
+.avatar { position: relative; width: 34px; height: 34px; flex: none; border-radius: 11px; background: linear-gradient(135deg, var(--accent), var(--accent2)); display: grid; place-items: center; color: var(--bg); font-weight: 900; font-size: 15px; overflow: hidden; }
+.avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.avatar.lg { width: 76px; height: 76px; border-radius: 24px; font-size: 30px; box-shadow: 0 8px 24px -8px color-mix(in srgb, var(--accent) 60%, transparent); }
+
+.head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin: 24px 0 14px; }
+.head h2 { font-size: 15px; font-weight: 800; }
+.head p { font-size: 10.5px; color: var(--muted); margin-top: 3px; }
+.link { font-size: 11.5px; color: var(--accent); font-weight: 700; background: none; border: 0; padding: 4px 2px; }
+
+/* ================================================================
+   CARDS, BUTTONS, FIELDS
+   ================================================================ */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+.box { padding: 18px; }
+.hero { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 4px; }
+@media (min-width: 740px) { .hero { grid-template-columns: 1.4fr .8fr; } }
+.welcome { padding: 18px 18px 16px; position: relative; overflow: hidden; display: flex; flex-direction: column; background: linear-gradient(115deg, var(--surface), var(--raised)); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+.welcome h1 { font-size: 17px; line-height: 1.5; font-weight: 800; margin-bottom: 4px; }
+.welcome p { font-size: 11.5px; line-height: 1.85; color: var(--muted); }
+.balance-card { padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+.amount { font-size: 28px; font-weight: 900; direction: ltr; text-align: right; letter-spacing: -.5px; margin: 6px 0; }
+.amount small { font-size: 12px; color: var(--muted); font-weight: 500; }
+
+.btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 16px; border-radius: 14px; font-weight: 800; font-size: 13.5px; background: var(--raised); border: 1px solid var(--line); width: 100%; transition: transform .15s, opacity .2s; }
+.btn:active:not(:disabled) { transform: scale(.98); }
+.btn.primary { background: var(--accent); color: var(--bg); border-color: transparent; box-shadow: 0 8px 20px -10px var(--accent); }
+.btn.danger { color: var(--danger); }
+.btn.small { width: auto; min-height: 42px; padding: 0 16px; font-size: 12.5px; }
+.btn + .btn { margin-top: 10px; }
+.btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btn-ghost { background: transparent; border: 1px dashed var(--line); color: var(--muted); }
+.field { width: 100%; background: var(--raised); border: 1px solid var(--line); border-radius: 14px; padding: 13px 15px; font-size: 14px; outline: none; margin-bottom: 12px; transition: border-color .2s; }
+.field:focus { border-color: var(--accent); }
+textarea.field { min-height: 130px; resize: vertical; }
+.codebox { display: flex; gap: 8px; align-items: stretch; margin-bottom: 12px; }
+.codebox .field { flex: 1; margin: 0; }
+.codebox .btn { width: auto; min-height: 48px; }
+.note { padding: 13px 15px; border-radius: 13px; background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--accent); font-size: 12.5px; line-height: 1.8; border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); margin-bottom: 12px; }
+.uname-box { margin-bottom: 14px; }
+.uname-label { display: block; font-size: 12px; font-weight: 800; margin-bottom: 8px; }
+.uname-box .seg { margin-bottom: 10px; }
+.uname-box .field { margin-bottom: 6px; }
+.uname-msg { font-size: 11.5px; line-height: 1.8; color: var(--muted); }
+.uname-msg.bad { color: var(--danger); font-weight: 700; }
+.order-item { padding: 13px 0; border-bottom: 1px solid var(--line); }
+.order-item:first-child { padding-top: 0; }
+.order-item:last-child { border-bottom: 0; padding-bottom: 0; }
+.order-item .row { padding: 0; border-bottom: 0; }
+.order-alert { margin-top: 10px; padding: 12px 14px; border-radius: 13px; background: color-mix(in srgb, var(--danger) 9%, transparent); border: 1px solid color-mix(in srgb, var(--danger) 28%, transparent); font-size: 12px; line-height: 1.85; }
+.order-alert .btn { margin-top: 10px; }
+.order-action { margin-top: 10px; }
+.hbtns { display: grid; gap: 10px; margin-top: 14px; }
+.quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 4px; }
+.qa { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 4px; font-size: 11.5px; font-weight: 700; text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); transition: transform .15s; }
+.qa:active { transform: scale(.97); }
+.qa svg { color: var(--accent); }
+
+/* stats */
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (min-width: 600px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+.stat { padding: 16px; }
+.stat-top { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 10.5px; font-weight: 700; gap: 6px; }
+.glyph { width: 34px; height: 34px; flex: none; border-radius: 10px; background: var(--raised); color: var(--accent); display: grid; place-items: center; }
+.glyph svg { width: 17px; height: 17px; }
+.stat strong { display: block; font-size: 20px; font-weight: 900; margin-top: 10px; direction: ltr; text-align: right; }
+.stat small { font-size: 10px; color: var(--muted); display: block; margin-top: 2px; }
+
+.columns { display: grid; grid-template-columns: 1fr; gap: 20px; }
+@media (min-width: 740px) { .columns { grid-template-columns: 1.15fr .85fr; } }
+
+/* plans */
+.plans { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (min-width: 740px) { .plans.wide { grid-template-columns: repeat(3, 1fr); } }
+.plan { display: flex; flex-direction: column; padding: 16px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 15px; box-shadow: var(--shadow-sm); }
+.plan.hot { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset, var(--shadow-md); }
+.plan-tag { align-self: flex-start; font-size: 9.5px; font-weight: 800; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); padding: 3px 10px; border-radius: 20px; margin-bottom: 10px; }
+.plan h3 { font-size: 13.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.plan p { font-size: 10.5px; color: var(--muted); margin: 3px 0 12px; }
+.plan .price { font-size: 16px; font-weight: 900; direction: ltr; text-align: right; margin: auto 0 12px; white-space: nowrap; }
+.plan .price small { font-size: 9.5px; color: var(--muted); font-weight: 500; }
+.plan .btn { min-height: 38px; font-size: 12.5px; border-radius: 11px; }
+
+.seg { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 14px; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 15px; }
+.seg-btn { flex: 1 0 auto; padding: 9px 12px; border-radius: 11px; font-size: 12.5px; font-weight: 700; color: var(--muted); white-space: nowrap; transition: background .2s, color .2s; }
+.seg-btn.on { background: var(--accent); color: var(--bg); }
+
+/* activity / list rows */
+.list { display: flex; flex-direction: column; }
+.row { display: flex; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); width: 100%; text-align: right; }
+.row:last-child { border-bottom: 0; padding-bottom: 0; }
+.row:first-child { padding-top: 0; }
+.row.clickable { cursor: pointer; }
+.row .txt { flex: 1; min-width: 0; }
+.row b { display: block; font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row small { display: block; font-size: 10.5px; color: var(--muted); margin-top: 2px; direction: ltr; text-align: right; }
+.row em { font-style: normal; font-size: 12px; font-weight: 800; direction: ltr; white-space: nowrap; margin-right: auto; }
+.row em.pos { color: var(--success); }
+.side { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; margin-right: auto; flex: none; }
+.tag { font-size: 10.5px; font-weight: 700; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
+.tag.ok { background: color-mix(in srgb, var(--success) 14%, transparent); color: var(--success); }
+.tag.warn { background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--warn); }
+.tag.bad { background: color-mix(in srgb, var(--danger) 14%, transparent); color: var(--danger); }
+.tag.info { background: color-mix(in srgb, var(--info) 16%, transparent); color: var(--info); }
+.tag.mute { background: var(--raised); color: var(--muted); }
+.server-card { display: flex; align-items: center; gap: 12px; width: 100%; text-align: right; padding: 14px; margin-top: 10px; }
+.server-card:first-child { margin-top: 0; }
+.server-card .txt { flex: 1; min-width: 0; }
+.server-card b { display: block; font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.server-card small { font-size: 10.5px; color: var(--muted); display: block; margin-top: 3px; direction: ltr; text-align: right; }
+
+.empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 28px 14px; text-align: center; color: var(--muted); font-size: 12.5px; }
+.empty svg { width: 44px; height: 44px; opacity: .7; }
+
+/* balance / profile */
+.profile-hero { display: flex; align-items: center; gap: 16px; padding: 24px; margin: 4px 0 20px; border-radius: 24px; background: linear-gradient(135deg, var(--surface), var(--raised)); border: 1px solid var(--line); box-shadow: var(--shadow-md); position: relative; overflow: hidden; }
+.ph-info { flex: 1; min-width: 0; }
+.ph-name { font-size: 19px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ph-user { font-size: 12px; color: var(--muted); direction: ltr; text-align: right; margin-top: 4px; }
+.info-list { padding: 4px 18px; margin-bottom: 22px; }
+.info-row { display: flex; align-items: center; gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+.info-row:last-child { border-bottom: 0; }
+.info-row .txt { flex: 1; min-width: 0; }
+.info-row .lbl { display: block; font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+.info-row .val { font-size: 13.5px; font-weight: 700; direction: ltr; text-align: right; word-break: break-all; }
+.copy-btn { width: 36px; height: 36px; border-radius: 11px; background: var(--raised); color: var(--accent); display: grid; place-items: center; flex: none; }
+.copy-btn svg { width: 17px; height: 17px; }
+
+.ref-card { padding: 20px; border: 1.5px dashed color-mix(in srgb, var(--accent) 40%, transparent); border-radius: 20px; background: var(--surface); margin-bottom: 22px; }
+.ref-title { font-size: 13.5px; font-weight: 800; display: flex; justify-content: space-between; gap: 10px; }
+.ref-desc { font-size: 11px; color: var(--muted); margin: 6px 0 14px; line-height: 1.8; }
+.ref-box { display: flex; align-items: center; gap: 6px; background: var(--raised); border: 1px solid var(--line); border-radius: 14px; padding: 5px; }
+.ref-box input { flex: 1; min-width: 0; background: transparent; padding: 8px 10px; font-size: 11px; color: var(--muted); direction: ltr; outline: none; text-overflow: ellipsis; }
+.settings { padding: 4px 18px; }
+.setting { display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px 0; border-bottom: 1px solid var(--line); text-align: right; font-size: 13.5px; font-weight: 700; }
+.setting:last-child { border-bottom: 0; }
+.setting svg.sr-icon { color: var(--accent); }
+.setting .sr-txt { flex: 1; }
+.setting .sr-chev { color: var(--muted); width: 16px; height: 16px; }
+
+/* ================================================================
+   BOTTOM NAV
+   ================================================================ */
+.bottom { position: fixed; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%); width: min(560px, calc(100% - 24px)); display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 8px; background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow-lg); z-index: 50; overflow: hidden; }
+.cone { position: absolute; top: 0; bottom: 0; left: 0; width: 110px; pointer-events: none; z-index: 0; clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%); background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 32%, transparent), transparent); will-change: transform; }
+.cone::before { content: ""; position: absolute; top: 0; left: 36%; right: 36%; height: 3px; border-radius: 0 0 4px 4px; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+.nav { position: relative; z-index: 1; border-radius: 14px; padding: 8px 2px; font-size: 10px; font-weight: 700; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 4px; transition: color .2s; }
+.nav svg { width: 20px; height: 20px; transition: transform .3s cubic-bezier(.34,1.56,.64,1), filter .2s; }
+.nav.active { color: var(--accent); }
+.nav.active svg { transform: translateY(-2px) scale(1.1); filter: drop-shadow(0 0 6px var(--accent)); }
+
+/* ================================================================
+   SHEETS / TOAST
+   ================================================================ */
+.scrim { position: fixed; inset: 0; z-index: 100; display: none; align-items: flex-end; justify-content: center; background: rgba(0,0,0,.55); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.scrim.on { display: flex; }
+.sheet { width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto; background: var(--surface); border-radius: 24px 24px 0 0; border-top: 1px solid var(--line); padding: 12px 20px calc(env(safe-area-inset-bottom, 0px) + 22px); box-shadow: 0 -20px 40px -20px rgba(0,0,0,.5); animation: up .3s cubic-bezier(.32,.72,0,1); }
+@keyframes up { from { transform: translateY(32px); opacity: 0; } to { transform: none; opacity: 1; } }
+.grab { width: 36px; height: 4px; border-radius: 4px; background: var(--line); margin: 0 auto 16px; }
+.sheet h3 { font-size: 17.5px; font-weight: 800; margin-bottom: 6px; }
+.sheet .sub { color: var(--muted); font-size: 12.5px; line-height: 1.8; margin-bottom: 18px; }
+.kvs { background: var(--raised); border: 1px solid var(--line); border-radius: 14px; padding: 4px 16px; margin-bottom: 14px; }
+.kv { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.kv:last-child { border-bottom: 0; }
+.kv span { color: var(--muted); font-size: 12px; }
+.kv b { font-weight: 700; text-align: left; word-break: break-all; }
+.kv b.pos { color: var(--success); }
+.details { background: var(--raised); border: 1px solid var(--line); border-radius: 14px; padding: 14px; font-size: 12px; line-height: 1.9; white-space: pre-wrap; word-break: break-all; direction: ltr; text-align: left; margin-bottom: 14px; max-height: 240px; overflow-y: auto; }
+.v-card { position: relative; overflow: hidden; padding: 20px; margin-bottom: 14px; border-radius: 20px; background: linear-gradient(135deg, var(--raised), var(--surface)); border: 1px solid var(--line); box-shadow: 0 12px 30px -10px rgba(0,0,0,.4); }
+.v-card-label { font-size: 11px; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+.v-card-input { width: 100%; text-align: center; font-size: 32px; font-weight: 900; letter-spacing: -.5px; direction: ltr; outline: none; padding: 8px 0; }
+.v-card-input::placeholder { color: var(--muted); opacity: .35; }
+.chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+.chip { padding: 10px 4px; border-radius: 12px; background: var(--raised); border: 1px solid var(--line); font-size: 12px; font-weight: 700; color: var(--muted); transition: .2s; }
+.chip.active { background: color-mix(in srgb, var(--accent) 15%, transparent); border-color: var(--accent); color: var(--accent); }
+.pay-method { display: flex; align-items: center; gap: 14px; width: 100%; padding: 15px; margin-bottom: 10px; border-radius: 16px; background: var(--raised); border: 1px solid var(--line); text-align: right; transition: transform .15s, border-color .2s; }
+.pay-method:active:not(:disabled) { transform: scale(.98); border-color: var(--accent); }
+.pay-method .glyph { width: 44px; height: 44px; border-radius: 12px; background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); }
+.pay-method .txt { flex: 1; }
+.pay-method b { display: block; font-size: 14px; font-weight: 800; }
+.pay-method small { font-size: 11px; color: var(--muted); }
+.file { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px; border-radius: 14px; border: 1px dashed var(--line); color: var(--muted); cursor: pointer; margin-bottom: 12px; font-size: 12.5px; text-align: center; }
+.file.picked { border-color: var(--accent); color: var(--accent); }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-item:last-child { border-bottom: 0; }
+.faq-q { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; padding: 14px 0; font-size: 13px; font-weight: 700; text-align: right; }
+.faq-q span:last-child { color: var(--accent); font-size: 18px; line-height: 1; transition: transform .2s; }
+.faq-a { display: none; padding: 0 0 14px; font-size: 12px; line-height: 1.9; color: var(--muted); white-space: pre-wrap; }
+.faq-item.open .faq-a { display: block; }
+.faq-item.open .faq-q span:last-child { transform: rotate(45deg); }
+.toast { position: fixed; bottom: calc(92px + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translate(-50%, 10px); max-width: 90vw; background: var(--ink); color: var(--bg); padding: 11px 18px; border-radius: 14px; font-size: 12.5px; font-weight: 700; text-align: center; box-shadow: var(--shadow-lg); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 200; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
 </style>
 </head>
 <body>
-<div class="splash" id="splash"><div class="spin"></div></div>
-<div id="app">
-<header>
-  <div class="brand"><img src="assets/logo-192.png" alt=""><b id="storeName">__STORE_NAME__</b></div>
-  <button class="iconbtn" id="themeBtn" aria-label="حالت نمایش"></button>
-</header>
-<main id="main">
 
-  <section class="view on" id="v-home">
+<div class="splash __BRAND_THEME_CLASS__" id="splash" aria-live="polite">
+  <img src="__BRAND_LOGO_SRC__" alt="لوگو">
+  <div class="splash-title">__BRAND_TITLE__</div>
+  <div class="splash-sub">__BRAND_SUBTITLE__</div>
+  <div class="splash-anim" aria-label="در حال بارگذاری">__BRAND_ANIM_HTML__</div>
+</div>
+
+<main class="app">
+  <header class="top">
+    <div class="brand">
+      <div class="logo"><img src="__BRAND_LOGO_SRC__" alt="سیمرغ" width="46" height="46"></div>
+      <div class="brand-text"><b id="storeName">__STORE_NAME__</b></div>
+    </div>
+    <div class="tools">
+      <button class="tool" type="button" data-action="theme" aria-label="تغییر پوسته">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+      <button class="user" type="button" data-page="account" aria-label="حساب کاربری">
+        <span class="avatar" id="userAvatar"><span id="userInitial">•</span></span>
+        <span class="user-text"><b id="userName">—</b><small>حساب کاربری</small></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="errorbox" id="errorBox" role="alert" hidden>
+    <span id="errorMsg"></span>
+    <button class="btn small" type="button" data-action="retry">تلاش دوباره</button>
+  </div>
+
+  <!-- ============ HOME ============ -->
+  <section class="view active" id="v-home">
     <div class="hero">
-      <div class="lbl">موجودی کیف پول</div>
-      <div class="amt"><b id="hBal">0</b><span>تومان</span></div>
-      <div class="btns">
-        <button class="hbtn light" data-act="charge">افزایش موجودی</button>
-        <button class="hbtn glass" data-go="buy">خرید پنل</button>
+      <div class="welcome">
+        <h1>دسترسی امن و پایدار</h1>
+        <p>مدت موردنظرتان را انتخاب کنید؛ پس از پرداخت، اطلاعات اتصال در بخش «سرویس‌های من» در دسترس است.</p>
+      </div>
+      <div class="card balance-card">
+        <div>
+          <div class="muted">موجودی کیف پول</div>
+          <div class="amount"><span id="hBal">0</span> <small>تومان</small></div>
+        </div>
+        <button class="btn primary" type="button" data-action="charge">افزایش موجودی</button>
       </div>
     </div>
-    <div class="stats">
-      <div class="stat"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/></svg><b id="sPanels">0</b><span>پنل فعال</span></div>
-      <div class="stat"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><b id="sOrders">0</b><span>سفارش</span></div>
-      <div class="stat"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 21a7 7 0 0 1 14 0M16 4.5a3.5 3.5 0 0 1 0 7M22 21a7 7 0 0 0-4-6.3"/></svg><b id="sRefs">0</b><span>دعوت موفق</span></div>
+
+    <div class="quick" style="margin-top:16px">
+      <button class="qa" type="button" data-page="buy"><span class="glyph"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h9.4a2 2 0 0 0 2-1.6L22 7H6"/></svg></span>خرید</button>
+      <button class="qa" type="button" data-page="panels"><span class="glyph"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/></svg></span>سرویس‌ها</button>
+      <button class="qa" type="button" data-action="support"><span class="glyph"><svg viewBox="0 0 24 24"><path d="M4 14v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></span>پشتیبانی</button>
+      <button class="qa" type="button" data-action="test" id="quickTest"><span class="glyph"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/></svg></span>درخواست تست</button>
     </div>
-    <div class="sec">دسترسی سریع</div>
-    <div class="quick">
-      <button class="qa" data-go="buy"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h9.4a2 2 0 0 0 2-1.6L22 7H6"/></svg>خرید</button>
-      <button class="qa" id="qTest" data-act="test"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg>تست</button>
-      <button class="qa" data-act="support"><svg viewBox="0 0 24 24"><path d="M4 14v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>پشتیبانی</button>
-      <button class="qa" data-go="account" data-tab="referral"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 21a7 7 0 0 1 14 0M16 4.5a3.5 3.5 0 0 1 0 7M22 21a7 7 0 0 0-4-6.3"/></svg>دعوت</button>
+
+    <div class="stats" style="margin-top:18px">
+      <div class="card stat"><div class="stat-top">سرویس‌های فعال <span class="glyph"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/></svg></span></div><strong id="sPanels">0</strong><small>در حال استفاده</small></div>
+      <div class="card stat"><div class="stat-top">کل سفارش‌ها <span class="glyph"><svg viewBox="0 0 24 24"><path d="M6 2h12v20l-4-3-4 3-4-3-4 3z"/></svg></span></div><strong id="sOrders">0</strong><small>از ابتدا تاکنون</small></div>
+      <div class="card stat"><div class="stat-top">دوستان دعوت‌شده <span class="glyph"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"/></svg></span></div><strong id="sRefs">0</strong><small>از طریق لینک شما</small></div>
+      <div class="card stat"><div class="stat-top">پاداش دعوت <span class="glyph"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg></span></div><strong id="sGift">0</strong><small>مجموع پاداش‌ها</small></div>
     </div>
-    <div class="sec">آخرین پنل‌ها <a data-go="panels">همه</a></div>
-    <div class="list" id="hPanels"></div>
+
+    <div class="columns">
+      <div>
+        <div class="head"><div><h2>پلن‌های پیشنهادی</h2><p>پیشنهاد ما برای شما</p></div><button class="link" type="button" data-page="buy">مشاهده‌ی همه</button></div>
+        <div class="plans" id="homePlans"></div>
+      </div>
+      <div>
+        <div class="head"><div><h2>تراکنش‌های اخیر</h2><p>شارژها و خریدهای اخیر</p></div><button class="link" type="button" data-page="wallet">مشاهده‌ی همه</button></div>
+        <div class="card box" id="homeActivity"></div>
+      </div>
+    </div>
   </section>
 
+  <!-- ============ BUY ============ -->
   <section class="view" id="v-buy">
-    <div class="seg" id="planSeg"></div>
-    <div class="list" id="productList"></div>
+    <div class="head"><div><h2>خرید سرویس</h2><p>اول مدت، بعد پلن موردنظرتان را انتخاب کنید</p></div></div>
+    <div class="seg" id="planTabs" role="tablist"></div>
+    <div class="plans wide" id="buyPlans"></div>
+    <div class="empty" id="buyEmpty" hidden>
+      <svg viewBox="0 0 24 24"><path d="M3 7h18l-2 12H5z"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/></svg>
+      فعلاً پلنی برای خرید نیست؛ کمی بعد دوباره سر بزنید.
+    </div>
   </section>
 
+  <!-- ============ PANELS ============ -->
   <section class="view" id="v-panels">
-    <div class="sec" style="margin-top:8px">پنل‌های من <span id="pCount" style="color:var(--muted);font-weight:500;font-size:12.5px"></span></div>
-    <div class="list" id="panelList"></div>
+    <div class="head"><div><h2>سرویس‌های من</h2><p>اطلاعات اتصال هر سرویس را ببینید یا کپی کنید</p></div></div>
+    <div class="card box" id="panelList"></div>
+    <div class="head" style="margin-top:22px"><div><h2>سفارش‌های من</h2><p>وضعیت سفارش‌ها و اقدام‌های لازم برای هر سفارش</p></div></div>
+    <div class="card box" id="orderList"></div>
   </section>
 
+  <!-- ============ WALLET ============ -->
   <section class="view" id="v-wallet">
-    <div class="hero" style="margin-top:8px">
-      <div class="lbl">موجودی کیف پول</div>
-      <div class="amt"><b id="wBal">0</b><span>تومان</span></div>
-      <div class="btns" style="grid-template-columns:1fr">
-        <button class="hbtn light" data-act="charge">افزایش موجودی</button>
+    <div class="head"><div><h2>کیف پول</h2><p>موجودی و تاریخچه‌ی تراکنش‌ها</p></div></div>
+    <div class="card box" style="margin-bottom:20px">
+      <div class="muted">موجودی قابل استفاده</div>
+      <div class="amount"><span id="wBal">0</span> <small>تومان</small></div>
+      <button class="btn primary" type="button" data-action="charge" style="margin-top:12px">افزایش موجودی</button>
+    </div>
+    <div class="head"><div><h2>تاریخچه</h2><p>شارژها و خریدهای کیف پول</p></div></div>
+    <div class="card box" id="txList"></div>
+  </section>
+
+  <!-- ============ ACCOUNT ============ -->
+  <section class="view" id="v-account">
+    <div class="head"><div><h2>حساب کاربری</h2><p>اطلاعات حساب و تنظیمات</p></div></div>
+
+    <div class="profile-hero">
+      <span class="avatar lg" id="accAvatar"><span id="accInitial">•</span></span>
+      <div class="ph-info">
+        <div class="ph-name" id="accName">—</div>
+        <div class="ph-user" id="accUser">—</div>
       </div>
     </div>
-    <div class="sec">تراکنش‌ها</div>
-    <div class="list" id="txList"></div>
-  </section>
 
-  <section class="view" id="v-account">
-    <div class="card profile" style="margin-top:8px">
-      <div class="avatar" id="avatar"><svg viewBox="0 0 24 24" style="width:26px;height:26px"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
-      <div style="min-width:0;flex:1"><div class="nm" id="pName">—</div><div class="sub" id="pUser">—</div></div>
+    <div class="card info-list">
+      <div class="info-row">
+        <span class="glyph"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg></span>
+        <div class="txt"><span class="lbl">شناسه‌ی کاربری</span><span class="val" id="accId">—</span></div>
+        <button class="copy-btn" type="button" data-action="copy-id" aria-label="کپی شناسه"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+      </div>
+      <div class="info-row">
+        <span class="glyph"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+        <div class="txt"><span class="lbl">نام کاربری</span><span class="val" id="accHandle">—</span></div>
+      </div>
     </div>
-    <div class="sec">اطلاعات حساب</div>
-    <div class="card">
-      <div class="row"><span class="lbl">شناسه عددی</span><span class="val" id="pId">—</span><button class="iconbtn" data-copy-id style="width:32px;height:32px;border-radius:10px" aria-label="کپی"><svg viewBox="0 0 24 24" style="width:16px;height:16px"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button></div>
-      <div class="row"><span class="lbl">نام کاربری</span><span class="val" id="pHandle">—</span></div>
+
+    <div class="ref-card">
+      <div class="ref-title"><span>دعوت دوستان</span><span id="accRefCount">۰ نفر</span></div>
+      <div class="ref-desc">لینک را برای دوستانتان بفرستید؛ پس از اولین خریدشان، پاداش دعوت به کیف پولتان اضافه می‌شود.</div>
+      <div class="ref-box">
+        <input id="accRefLink" readonly value="" aria-label="لینک دعوت">
+        <button class="btn primary small" type="button" data-action="copy-ref">کپی</button>
+      </div>
     </div>
-    <div class="sec">دعوت دوستان</div>
-    <div class="card">
-      <div class="row"><span class="lbl">دعوت موفق</span><span class="val" id="rCount">0</span></div>
-      <div class="row"><span class="lbl">پاداش دریافتی</span><span class="val" id="rTotal">0</span></div>
-      <div class="copy" id="refCopy"><span id="refLink">—</span></div>
-    </div>
-    <div class="sec">تنظیمات</div>
-    <div class="card">
-      <button class="row" id="themeRow"><span class="lbl">حالت نمایش</span><span class="switch"></span></button>
-      <button class="row" data-act="faq"><span class="lbl">سوالات متداول</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
-      <button class="row" data-act="support"><span class="lbl">پشتیبانی</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+
+    <div class="card settings">
+      <button class="setting" type="button" data-action="theme">
+        <svg class="sr-icon" viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+        <span class="sr-txt">تغییر پوسته</span><span class="muted" id="themeName"></span>
+      </button>
+      <button class="setting" type="button" data-action="support">
+        <svg class="sr-icon" viewBox="0 0 24 24" width="22" height="22"><path d="M4 14v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>
+        <span class="sr-txt">پشتیبانی</span>
+        <svg class="sr-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <button class="setting" type="button" data-action="logout">
+        <svg class="sr-icon" viewBox="0 0 24 24" width="22" height="22"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+        <span class="sr-txt">خروج از حساب</span>
+        <svg class="sr-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <button class="setting" type="button" data-action="faq">
+        <svg class="sr-icon" viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+        <span class="sr-txt">پرسش‌های متداول</span>
+        <svg class="sr-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
     </div>
   </section>
 </main>
 
-<nav>
-  <button data-go="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg>خانه</button>
-  <button data-go="buy"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h9.4a2 2 0 0 0 2-1.6L22 7H6"/></svg>خرید</button>
-  <button data-go="panels"><svg viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>پنل‌ها</button>
-  <button data-go="wallet"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18"/><circle cx="17" cy="14.5" r="1.2"/></svg>کیف پول</button>
-  <button data-go="account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>حساب</button>
+<!-- ============ BOTTOM NAV ============ -->
+<nav class="bottom" id="mainNav" aria-label="منوی اصلی">
+  <span class="cone" aria-hidden="true"></span>
+  <button class="nav active" type="button" data-page="home" aria-current="page">
+    <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>خانه
+  </button>
+  <button class="nav" type="button" data-page="buy">
+    <svg viewBox="0 0 24 24"><path d="M4.5 8h15l-1.2 12.2a1.3 1.3 0 0 1-1.3 1.3H7a1.3 1.3 0 0 1-1.3-1.3z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>خرید
+  </button>
+  <button class="nav" type="button" data-page="panels">
+    <svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 9h19"/><path d="M6.5 12.5h5M6.5 16h8"/></svg>سرویس‌ها
+  </button>
+  <button class="nav" type="button" data-page="wallet">
+    <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1"/></svg>کیف پول
+  </button>
+  <button class="nav" type="button" data-page="account">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>حساب
+  </button>
 </nav>
 
-<div class="scrim" id="scrim"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
-<div class="toast" id="toast" role="status"></div>
+<div class="scrim" id="scrim" aria-hidden="true"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+
+<div class="lock" id="lock" hidden>
+  <div class="lock-card">
+    <h2>برای ادامه وارد شوید</h2>
+    <p id="lockMsg">برای استفاده از فروشگاه، از دکمه‌ی «ورود به مینی‌اپ» در ربات وارد شوید.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-(function(){
+(function () {
 "use strict";
-var tg = window.Telegram && window.Telegram.WebApp;
-var INIT = "";
-var SESS = "";
-try { SESS = localStorage.getItem("ps_session") || ""; } catch(e) { SESS = ""; }
-function authHeaders(){ var x = {}; if (INIT) x["X-Telegram-Init-Data"] = INIT; if (SESS) x["X-Session"] = SESS; return x; }
-function hasAuth(){ return !!(INIT || SESS); }
-function hashRaw(){ return (location.hash || "").replace(/^#/, ""); }
-function fromHash(){
-  var raw = hashRaw();
+
+/* ================================================================
+   CONSTANTS & HELPERS
+   ================================================================ */
+var tg = (window.Telegram && window.Telegram.WebApp) || null;
+var API = "api.php?r="; // بدون وابستگی به بازنویسی .htaccess
+var TIMEOUT_MS = 20000;
+var MIN_CHARGE = 1000;
+var MAX_CHARGE = 100000000;
+var MAX_RECEIPT_BYTES = 2 * 1024 * 1024;
+var RECEIPT_TYPES = ["image/jpeg", "image/png", "image/webp"];
+var THEMES = ["obsidian", "nebula", "vortex", "aether", "nexus"];
+var THEME_NAMES = { obsidian: "ابسیدین", nebula: "نبولا", vortex: "ورتکس", aether: "اتر", nexus: "نگزاس" };
+var THEME_META = { obsidian: "#11100f", nebula: "#100d20", vortex: "#101514", aether: "#f2f5f9", nexus: "#0b1222" };
+
+var STATUS = {
+  completed: ["تکمیل‌شده", "ok"], approved: ["تأییدشده", "ok"], paid: ["پرداخت‌شده", "ok"], active: ["فعال", "ok"],
+  waiting: ["در انتظار پرداخت", "warn"], waiting_receipt: ["در انتظار رسید", "warn"], waiting_admin: ["در انتظار تأیید", "warn"],
+  suspended: ["تعلیق‌شده", "warn"], waiting_panel_details: ["در حال آماده‌سازی", "info"],
+  nx_creating: ["در حال ساخت", "info"], pg_creating: ["در حال ساخت", "info"],
+  rejected: ["ردشده", "bad"], expired: ["منقضی", "bad"], nx_error: ["ساخت ناموفق", "bad"], pg_error: ["ساخت ناموفق", "bad"],
+  username_taken: ["نام کاربری گرفته شده", "bad"],
+  delivered: ["فعال", "ok"], creating: ["در حال ساخت", "info"], error: ["ساخت ناموفق", "bad"],
+  cancelled: ["لغوشده", "mute"], inactive: ["غیرفعال", "mute"]
+};
+
+function $(sel, root) { return (root || document).querySelector(sel); }
+function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+function esc(v) {
+  return String(v === null || v === undefined ? "" : v).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function toAsciiDigits(s) {
+  return String(s === null || s === undefined ? "" : s)
+    .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+    .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); });
+}
+function toInt(v) {
+  var digits = toAsciiDigits(v).replace(/\D/g, "").slice(0, 12);
+  return digits ? parseInt(digits, 10) : 0;
+}
+function fmt(n) { return Number(n || 0).toLocaleString("en-US"); }
+function money(n) { return fmt(n) + " تومان"; }
+function tagFor(status) {
+  var m = STATUS[status] || [String(status || "—"), "mute"];
+  return '<span class="tag ' + m[1] + '">' + esc(m[0]) + "</span>";
+}
+/* حجم بایتی نمایندگی به گیگابایت خوانا تبدیل می‌شود. */
+function gbText(bytes) {
+  var gb = Math.max(0, Number(bytes || 0)) / 1073741824;
+  var text = gb >= 100 ? String(Math.round(gb)) : String(Math.round(gb * 100) / 100);
+  return text + " گیگابایت";
+}
+function resellerOf(panel) {
+  return panel && panel.reseller && panel.reseller.reseller_id ? panel.reseller : null;
+}
+function resellerKindLabel(r) {
+  return (r && r.kind_label) || (r && r.kind === "nx" ? "نکسورا / NX" : "پاسارگارد");
+}
+function resellerStatusTag(r) {
+  var m = STATUS[r.status] || ["—", "mute"];
+  return '<span class="tag ' + m[1] + '">' + esc(r.status_label || m[0]) + "</span>";
+}
+/* تاریخ پایان اعتبار و روزهای باقی‌مانده/گذشته از انقضا. */
+function expiryText(expiresAt) {
+  if (!expiresAt) return "ثبت نشده است";
+  var ts = Date.parse(String(expiresAt).replace(" ", "T"));
+  if (isNaN(ts)) return String(expiresAt);
+  var date = String(expiresAt).slice(0, 10).replace(/-/g, "/");
+  var diff = ts - Date.now();
+  if (diff >= 0) return date + " (" + fmt(Math.ceil(diff / 86400000)) + " روز باقی مانده است)";
+  return date + " (" + fmt(Math.ceil(Math.abs(diff) / 86400000)) + " روز از انقضا گذشته است)";
+}
+function resellerSummary(r) {
+  var limit = Number(r.data_limit || 0);
+  var used = Number(r.used_traffic || 0);
+  return "سهمیه: " + (limit > 0 ? gbText(limit) : "ثبت نشده است") +
+    " · مصرف: " + gbText(used) +
+    " · باقی‌مانده: " + (limit > 0 ? gbText(Math.max(0, limit - used)) : "ثبت نشده است") +
+    " · پایان اعتبار: " + expiryText(r.expires_at);
+}
+function haptic(ok) {
+  try { if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred(ok ? "success" : "error"); } catch (e) {}
+}
+
+var toastTimer = 0;
+function toast(msg) {
+  var el = $("#toast");
+  el.textContent = String(msg || "");
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2600);
+}
+
+/* کلید یکتای هر اقدام مالی؛ تلاش مجدد همان اقدام در سرور تکراری اجرا نمی‌شود. */
+function idemKey() {
+  try {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    if (window.crypto && crypto.getRandomValues) {
+      var a = new Uint8Array(16); crypto.getRandomValues(a);
+      return Array.prototype.map.call(a, function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+    }
+  } catch (e) {}
+  return "k" + Date.now().toString(36) + Math.random().toString(36).slice(2, 14);
+}
+
+/* ================================================================
+   STATE
+   ================================================================ */
+var state = {
+  me: null, panels: [], orders: [], ordersTotal: 0, products: [], plans: [], tx: [],
+  payment: null, faqs: null, planMonths: null,
+  session: "", loaded: false, locked: false, avatarUrl: ""
+};
+
+/* ================================================================
+   AUTH & API
+   ================================================================ */
+function initDataFromHash() {
+  var raw = (location.hash || "").replace(/^#/, "");
   var i = raw.indexOf("tgWebAppData=");
   if (i < 0) return "";
   var rest = raw.slice(i + 13);
   var stop = rest.search(/&(tgWebAppVersion|tgWebAppPlatform|tgWebAppThemeParams|tgWebAppStartParam|tgWebAppBotInline|tgWebAppShowSettings)=/);
   var v = stop >= 0 ? rest.slice(0, stop) : rest;
-  try { return decodeURIComponent(v); } catch(e){ return v; }
+  try { return decodeURIComponent(v); } catch (e) { return v; }
 }
-function refreshInit(){ INIT = (tg && tg.initData) || fromHash() || ""; return INIT; }
-var UNSAFE = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || {};
-var $ = function(s){ return document.querySelector(s); };
-var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
-var S = {me:null, panels:[], orders:[], products:[], plans:[], tx:[], payment:null, plan:0, faqs:null};
-var ICON = {
-  box:'<svg viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>',
-  inbox:'<svg viewBox="0 0 24 24"><path d="M3 13h5l2 3h4l2-3h5"/><path d="M5 5h14l2 8v6H3v-6z"/></svg>',
-  in:'<svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
-  out:'<svg viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>',
-  cart:'<svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h9.4a2 2 0 0 0 2-1.6L22 7H6"/></svg>',
-  chev:'<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>',
-  upload:'<svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>',
-  globe:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>'
-};
+function authHeaders() {
+  var h = {};
+  var init = (tg && tg.initData) || initDataFromHash();
+  if (init) h["X-Telegram-Init-Data"] = /[^\x00-\xFF]/.test(init) ? encodeURIComponent(init) : init;
+  if (state.session) h["X-Session"] = state.session;
+  return h;
+}
 
-function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
-function fa(n){ return Number(n||0).toLocaleString("en-US"); }
-function money(n){ return fa(n)+" تومان"; }
-function toast(m){ var t=$("#toast"); t.textContent=m; t.classList.add("on"); clearTimeout(toast.t); toast.t=setTimeout(function(){ t.classList.remove("on"); },2200); }
-function haptic(ok){ try{ tg && tg.HapticFeedback && tg.HapticFeedback.notificationOccurred(ok?"success":"error"); }catch(e){} }
+function ApiError(message, status) { this.message = message; this.status = status; }
+ApiError.prototype = Object.create(Error.prototype);
+ApiError.prototype.constructor = ApiError;
 
-async function api(path, opt){
+async function api(path, opt) {
   opt = opt || {};
-  refreshInit();
-  var h = authHeaders();
-  if (opt.json) h["Content-Type"] = "application/json";
-  var res = await fetch("api/"+path, {method: opt.method||"GET", headers: h, cache: "no-store", body: opt.body});
-  var d = await res.json().catch(function(){ return {}; });
-  if (!res.ok || d.ok === false) throw new Error(d.error || "خطا در ارتباط با سرور");
-  return d;
+  var headers = authHeaders();
+  var init = { method: opt.method || "GET", headers: headers, cache: "no-store" };
+  if (opt.form) {
+    init.body = opt.form;
+  } else if (opt.body !== undefined) {
+    headers["Content-Type"] = "application/json";
+    init.body = JSON.stringify(opt.body);
+  }
+  var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+  if (ctrl) init.signal = ctrl.signal;
+  var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, TIMEOUT_MS) : null;
+  var res, data;
+  try {
+    res = await fetch(API + path, init);
+    data = await res.json().catch(function () { return {}; });
+  } catch (err) {
+    throw new ApiError(err && err.name === "AbortError"
+      ? "پاسخ سرور طول کشید؛ دوباره تلاش کنید."
+      : "اتصال برقرار نشد؛ اینترنتتان را بررسی کنید و دوباره تلاش کنید.", 0);
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+  if (!res.ok || data.ok === false) {
+    // خطای مسیر ورود (توکن نامعتبر/ناهماهنگ) نباید نشست معتبر ذخیره‌شده را پاک کند.
+    if (res.status === 401 && path !== "auth") {
+      state.session = "";
+      try { localStorage.removeItem("ps_session"); } catch (e) {}
+    }
+    var apiErr = new ApiError(data.error || ("ارتباط با سرور برقرار نشد (کد " + res.status + ")؛ دوباره تلاش کنید."), res.status);
+    apiErr.code = data.code || "";
+    apiErr.data = data;
+    throw apiErr;
+  }
+  return data;
 }
 
-var STATUS = {completed:["تکمیل شد","ok"],waiting_receipt:["منتظر رسید","warn"],waiting_admin:["در انتظار تأیید","warn"],
-  waiting_panel_details:["در حال آماده‌سازی","info"],rejected:["رد شد","bad"],cancelled:["لغو شد","mute"],
-  approved:["تأیید شد","ok"],waiting:["منتظر پرداخت","warn"],active:["فعال","ok"],expired:["منقضی","bad"],
-  inactive:["غیرفعال","mute"],suspended:["متوقف","warn"],paid:["پرداخت شد","ok"]};
-function tag(k){ var s=STATUS[k]||[k,"mute"]; return '<span class="tag '+s[1]+'">'+esc(s[0])+'</span>'; }
-
-function setTheme(t){
-  document.documentElement.setAttribute("data-theme", t);
-  try{ localStorage.setItem("ps_theme", t); }catch(e){}
-  $("#themeMeta").setAttribute("content", t==="light" ? "#f3f5fb" : "#0b0e18");
-  $("#themeBtn").innerHTML = t==="light"
-    ? '<svg viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
-    : '<svg viewBox="0 0 24 24" style="width:18px;height:18px"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
-}
-function currentTheme(){ return document.documentElement.getAttribute("data-theme") || "dark"; }
-
-function go(view, tab){
-  $$(".view").forEach(function(v){ v.classList.remove("on"); });
-  var sec = $("#v-"+view); if (sec) sec.classList.add("on");
-  $$("nav button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-go")===view); });
-  $("#main").scrollTop = 0;
-  if (view==="buy") renderBuy();
-  if (view==="panels") renderPanels();
-  if (view==="wallet") renderWallet();
-  if (view==="account") { renderAccount(); if (tab==="referral") setTimeout(function(){ $("#refCopy").scrollIntoView({block:"center"}); },60); }
+function lockApp(message) {
+  state.locked = true;
+  state.session = "";
+  try { localStorage.removeItem("ps_session"); } catch (e) {}
+  // هیچ داده‌ی حساب یا پنلی پشت صفحه‌ی قفل نمی‌ماند.
+  state.me = null; state.panels = []; state.orders = []; state.ordersTotal = 0; state.products = [];
+  state.plans = []; state.tx = []; state.payment = null; state.faqs = null;
+  state.loaded = false;
+  if (state.avatarUrl) { try { URL.revokeObjectURL(state.avatarUrl); } catch (e) {} state.avatarUrl = ""; }
+  $$("#userAvatar img, #accAvatar img").forEach(function (img) { img.remove(); });
+  closeSheet();
+  $("#sheet").innerHTML = "";
+  hideError();
+  renderAll();
+  $("#lockMsg").textContent = message || "نشست شما منقضی شده است. دوباره از ربات وارد شوید.";
+  $("#lock").hidden = false;
 }
 
-function panelRow(p){
-  return '<button class="item" data-panel="'+esc(p.id)+'"><span class="ico">'+ICON.box+'</span><span class="txt"><span class="t">'+esc(p.title||"پنل")+'</span><span class="s">'+esc(p.created_at||"")+'</span></span><span class="side">'+tag(p.status)+'</span></button>';
+/* Runs a user action: disables the button while it works and reports errors. */
+async function run(btn, task) {
+  if (!btn || btn.disabled) return;
+  var label = btn.innerHTML;
+  // همه‌ی کنترل‌های شیت قفل می‌شوند تا دکمه‌ی خواهر هم‌زمان اقدام دوم نسازد.
+  var sheet = btn.closest ? btn.closest(".sheet") : null;
+  var controls = sheet ? $$("button, input, select, textarea", sheet) : [btn];
+  var toDisable = controls.filter(function (c) { return !c.disabled; });
+  toDisable.forEach(function (c) { c.disabled = true; });
+  btn.setAttribute("aria-busy", "true");
+  try {
+    await task();
+  } catch (e) {
+    haptic(false);
+    if (e && e.status === 401) return lockApp(e.message);
+    toast(e && e.message ? e.message : "مشکلی پیش آمد؛ دوباره تلاش کنید.");
+  } finally {
+    btn.removeAttribute("aria-busy");
+    toDisable.forEach(function (c) { if (c.isConnected) c.disabled = false; });
+    if (btn.isConnected) btn.innerHTML = label;
+  }
 }
 
-function renderHome(){
-  var me = S.me || {};
-  $("#hBal").textContent = fa(me.balance||0);
-  $("#sPanels").textContent = fa(S.panels.filter(function(p){ return p.status==="active"; }).length);
-  $("#sOrders").textContent = fa(S.orders.length);
-  $("#sRefs").textContent = fa(me.referral_count||0);
-  $("#qTest").style.display = me.test_enabled===false ? "none" : "";
-  $("#hPanels").innerHTML = S.panels.length ? S.panels.slice(0,3).map(panelRow).join("")
-    : '<div class="empty">'+ICON.inbox+'<div>هنوز پنلی برای شما ثبت نشده است.</div></div>';
+/* ================================================================
+   CLIPBOARD
+   ================================================================ */
+function fallbackCopy(text) {
+  var ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  var ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+function copyText(text, okMsg) {
+  if (!text) return toast("چیزی برای کپی نیست.");
+  function finish(ok) {
+    if (ok) { haptic(true); toast(okMsg || "کپی شد."); }
+    else toast("کپی انجام نشد؛ متن را دستی کپی کنید.");
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () { finish(true); }, function () { finish(fallbackCopy(text)); });
+  } else {
+    finish(fallbackCopy(text));
+  }
 }
 
-function renderBuy(){
-  if (!S.plans.length) {
-    $("#planSeg").innerHTML = "";
-    $("#productList").innerHTML = '<div class="empty">در حال حاضر مدت خریدی فعال نیست.</div>';
+/* ================================================================
+   THEME
+   ================================================================ */
+function setTheme(id) {
+  if (THEMES.indexOf(id) < 0) id = "obsidian";
+  document.documentElement.setAttribute("data-theme", id);
+  $("#themeMeta").setAttribute("content", THEME_META[id]);
+  $("#themeName").textContent = THEME_NAMES[id];
+  try { localStorage.setItem("ps_theme", id); } catch (e) {}
+}
+function currentTheme() {
+  return document.documentElement.getAttribute("data-theme") || "obsidian";
+}
+function cycleTheme() {
+  var next = THEMES[(THEMES.indexOf(currentTheme()) + 1) % THEMES.length];
+  setTheme(next);
+  haptic(true);
+}
+
+/* ================================================================
+   BOTTOM NAV (spring-animated spotlight)
+   ================================================================ */
+var NAV = { el: null, cone: null, x: 0, v: 0, target: 0, raf: 0 };
+
+function navCenterFor(btn) {
+  return btn.offsetLeft + btn.offsetWidth / 2 - NAV.cone.offsetWidth / 2;
+}
+function navApply(x) {
+  NAV.cone.style.transform = "translate3d(" + x.toFixed(2) + "px,0,0)";
+}
+function navSync(animate) {
+  var active = NAV.el && NAV.el.querySelector(".nav.active");
+  if (!active) return;
+  var x = navCenterFor(active);
+  if (!animate) {
+    cancelAnimationFrame(NAV.raf);
+    NAV.raf = 0;
+    NAV.x = NAV.target = x;
+    NAV.v = 0;
+    navApply(x);
     return;
   }
-  if (!S.plans.some(function(x){ return Number(x.months)===Number(S.plan); })) S.plan = Number(S.plans[0].months);
-  $("#planSeg").innerHTML = S.plans.map(function(x){
-    return '<button data-plan="'+esc(x.months)+'"'+(Number(x.months)===Number(S.plan)?' class="on"':'')+'>'+esc(x.label)+'</button>';
+  NAV.target = x;
+  if (!NAV.raf) NAV.raf = requestAnimationFrame(navStep);
+}
+function navStep() {
+  var d = NAV.target - NAV.x;
+  NAV.v = (NAV.v + d * 0.2) * 0.7;
+  NAV.x += NAV.v;
+  navApply(NAV.x);
+  if (Math.abs(d) < 0.25 && Math.abs(NAV.v) < 0.25) {
+    NAV.x = NAV.target;
+    NAV.v = 0;
+    navApply(NAV.x);
+    NAV.raf = 0;
+    return;
+  }
+  NAV.raf = requestAnimationFrame(navStep);
+}
+function initNav() {
+  NAV.el = $("#mainNav");
+  NAV.cone = NAV.el.querySelector(".cone");
+  navSync(false);
+  window.addEventListener("resize", function () { navSync(false); });
+}
+
+/* ================================================================
+   VIEWS
+   ================================================================ */
+function go(page) {
+  if (!$("#v-" + page)) page = "home";
+  $$(".view").forEach(function (v) { v.classList.toggle("active", v.id === "v-" + page); });
+  $$(".nav").forEach(function (b) {
+    var on = b.getAttribute("data-page") === page;
+    b.classList.toggle("active", on);
+    if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+  });
+  navSync(true);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function balance() { return Number((state.me && state.me.balance) || 0); }
+function findProduct(id) {
+  return state.products.find(function (p) { return String(p.id) === String(id); }) || null;
+}
+
+/* ================================================================
+   RENDER
+   ================================================================ */
+function productCard(p, hot) {
+  return '<article class="plan' + (hot ? " hot" : "") + '">' +
+    '<span class="plan-tag">' + (hot ? "پیشنهاد ویژه" : "سرویس") + "</span>" +
+    "<h3>" + esc(p.name) + "</h3>" +
+    "<p>ظرفیت: " + fmt(p.panel_limit || 1) + " کاربر</p>" +
+    '<div class="price">' + fmt(p.price) + " <small>تومان</small></div>" +
+    '<button class="btn' + (hot ? " primary" : "") + '" type="button" data-buy="' + esc(p.id) + '">خرید پلن</button>' +
+    "</article>";
+}
+
+function txRow(t, clickable) {
+  var isPos = Number(t.amount) > 0;
+  var sign = isPos ? "+" : "−";
+  var attrs = clickable ? ' data-charge="' + esc(t.id) + '" type="button"' : "";
+  var tagName = clickable ? "button" : "div";
+  return "<" + tagName + ' class="row' + (clickable ? " clickable" : "") + '"' + attrs + ">" +
+    '<span class="glyph"><svg viewBox="0 0 24 24">' +
+      (isPos ? '<path d="M12 19V5M5 12l7-7 7 7"/>' : '<path d="M12 5v14M19 12l-7 7-7-7"/>') +
+    "</svg></span>" +
+    '<span class="txt"><b>' + esc(t.title) + "</b><small>" + esc(t.date || "") + "</small></span>" +
+    '<span class="side"><em class="' + (isPos ? "pos" : "") + '">' + sign + fmt(Math.abs(t.amount)) + " تومان</em>" + tagFor(t.status) + "</span>" +
+    "</" + tagName + ">";
+}
+
+function renderHome() {
+  var me = state.me || {};
+  $("#hBal").textContent = fmt(balance());
+  $("#sPanels").textContent = fmt(state.panels.filter(function (p) { return p.status === "active"; }).length);
+  $("#sOrders").textContent = fmt(state.ordersTotal || state.orders.length);
+  $("#sRefs").textContent = fmt(me.referral_count || 0);
+  $("#sGift").textContent = fmt(me.referral_reward_total || 0);
+  $("#quickTest").hidden = !me.test_enabled;
+
+  var top = state.products.slice(0, 2);
+  $("#homePlans").innerHTML = top.length
+    ? top.map(function (p, i) { return productCard(p, i === 0); }).join("")
+    : '<div class="card empty">فعلاً پلنی برای خرید نیست.</div>';
+
+  var recent = state.tx.slice(0, 3);
+  $("#homeActivity").innerHTML = recent.length
+    ? '<div class="list">' + recent.map(function (t) { return txRow(t, false); }).join("") + "</div>"
+    : '<div class="empty">هنوز خرید یا شارژی ثبت نشده است.</div>';
+}
+
+function renderBuy() {
+  var plans = state.plans;
+  var tabs = $("#planTabs"), list = $("#buyPlans"), empty = $("#buyEmpty");
+  if (!plans.length) {
+    tabs.innerHTML = "";
+    list.innerHTML = "";
+    empty.hidden = false;
+    return;
+  }
+  empty.hidden = true;
+  var valid = plans.some(function (p) { return Number(p.months) === Number(state.planMonths); });
+  if (!valid) state.planMonths = Number(plans[0].months);
+
+  tabs.innerHTML = plans.map(function (p) {
+    var on = Number(p.months) === Number(state.planMonths);
+    return '<button class="seg-btn' + (on ? " on" : "") + '" type="button" role="tab" aria-selected="' + on + '" data-plan="' + esc(p.months) + '">' + esc(p.label) + "</button>";
   }).join("");
-  var items = S.products.filter(function(p){ return Number(p.plan)===S.plan; });
-  $("#productList").innerHTML = items.length ? items.map(function(p){
-    return '<button class="prod" data-buy="'+esc(p.id)+'"><span class="nm">'+esc(p.name)+'</span><span class="meta">ظرفیت: '+fa(p.panel_limit||1)+' کاربر</span>'+
-      '<span class="foot"><span class="price">'+fa(p.price)+'<small>تومان</small></span><span class="go">خرید '+ICON.chev+'</span></span></button>';
-  }).join("") : '<div class="empty">'+ICON.inbox+'<div>برای این مدت هنوز پلنی ثبت نشده است.</div></div>';
+
+  var items = state.products.filter(function (p) { return Number(p.plan) === Number(state.planMonths); });
+  list.innerHTML = items.length
+    ? items.map(function (p) { return productCard(p, false); }).join("")
+    : '<div class="card empty" style="grid-column:1/-1">برای این مدت پلنی نیست؛ مدت دیگری را انتخاب کنید.</div>';
 }
 
-function renderPanels(){
-  $("#pCount").textContent = S.panels.length ? fa(S.panels.length)+" مورد" : "";
-  $("#panelList").innerHTML = S.panels.length ? S.panels.map(panelRow).join("")
-    : '<div class="empty">'+ICON.box+'<div>هنوز پنلی برای شما ثبت نشده است.</div></div>';
+function renderPanels() {
+  var box = $("#panelList");
+  if (!state.panels.length) {
+    box.innerHTML = '<div class="empty"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/></svg>هنوز سرویسی ندارید؛ از بخش «خرید» اولین سرویس را بخرید.</div>';
+    return;
+  }
+  box.innerHTML = '<div class="list">' + state.panels.map(function (p) {
+    var r = resellerOf(p);
+    var row = '<button class="row clickable" type="button" data-panel="' + esc(p.id) + '">' +
+      '<span class="glyph"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/></svg></span>' +
+      '<span class="txt"><b>' + esc(p.title || "سرویس") + "</b>" +
+      (r
+        ? '<small style="direction:rtl;text-align:right">نمایندگی ' + esc(resellerKindLabel(r)) +
+          (r.username ? ' · <span class="ltr">' + esc(r.username) + "</span>" : "") + "</small>" +
+          '<small style="direction:rtl;text-align:right">' + esc(resellerSummary(r)) + "</small>"
+        : "<small>" + esc(p.created_at || "") + "</small>") +
+      "</span>" +
+      '<span class="side">' + (r ? resellerStatusTag(r) : tagFor(p.status)) + "</span></button>";
+    if (!r) return row;
+    return '<div class="order-item">' + row +
+      '<div class="order-action"><button class="btn primary small" type="button" data-renew="' +
+      esc(p.id) + '">تمدید همین نماینده</button></div></div>';
+  }).join("") + "</div>";
 }
 
-function renderWallet(){
-  $("#wBal").textContent = fa((S.me||{}).balance||0);
-  $("#txList").innerHTML = S.tx.length ? S.tx.map(function(t){
-    var pos = Number(t.amount) > 0;
-    var pending = t.type === "charge" && t.status === "waiting";
-    var inner = '<span class="ico">'+(pos?ICON.in:ICON.out)+'</span><span class="txt"><span class="t">'+esc(t.title)+'</span><span class="s">'+esc(t.date||"")+'</span></span>'+
-      '<span class="side"><span class="amount '+(pos?"pos":"")+'">'+fa(Math.abs(t.amount))+' تومان</span>'+tag(t.status)+'</span>';
-    if (pending) {
-      return '<button class="item" data-charge="'+esc(t.id)+'" data-amount="'+esc(Math.abs(t.amount))+'">'+inner+'</button>';
+function renderOrders() {
+  var box = $("#orderList");
+  if (!box) return;
+  if (!state.orders.length) {
+    box.innerHTML = '<div class="empty">هنوز سفارشی ثبت نشده است.</div>';
+    return;
+  }
+  box.innerHTML = '<div class="list">' + state.orders.map(function (o) {
+    var taken = o.status === "username_taken";
+    var waitingReceipt = o.status === "waiting_receipt";
+    var sub = esc(o.created_at || "") + (o.chosen_username ? " · " + esc(o.chosen_username) : "");
+    return '<div class="order-item">' +
+      '<div class="row">' +
+        '<span class="glyph"><svg viewBox="0 0 24 24"><path d="M6 2h12v20l-4-3-4 3-4-3-4 3z"/></svg></span>' +
+        '<span class="txt"><b>' + esc(o.product_name || "سفارش") + "</b><small>" + sub + "</small></span>" +
+        '<span class="side"><em>' + fmt(Math.abs(o.amount || 0)) + " تومان</em>" + tagFor(o.status) + "</span>" +
+      "</div>" +
+      (taken
+        ? '<div class="order-alert">نام کاربری انتخابی شما روی پنل گرفته شده است و نمایندگی با آن نام ساخته نشد. پرداخت و سفارش شما حفظ شده است؛ نام تازه‌ای انتخاب کنید تا ساخت نمایندگی ادامه پیدا کند.' +
+          '<button class="btn primary small" type="button" data-order-username="' + esc(o.id) + '">انتخاب نام کاربری تازه</button></div>'
+        : "") +
+      (waitingReceipt
+        ? '<div class="order-action"><button class="btn small" type="button" data-order-receipt="' + esc(o.id) + '">ارسال رسید پرداخت</button></div>'
+        : "") +
+    "</div>";
+  }).join("") + "</div>";
+}
+
+function renderWallet() {
+  $("#wBal").textContent = fmt(balance());
+  var box = $("#txList");
+  if (!state.tx.length) {
+    box.innerHTML = '<div class="empty"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg>هنوز شارژ یا خریدی ثبت نشده است.</div>';
+    return;
+  }
+  box.innerHTML = '<div class="list">' + state.tx.map(function (t) {
+    var pending = t.type === "charge" && t.status === "waiting" && t.id;
+    return txRow(t, !!pending);
+  }).join("") + "</div>";
+}
+
+function renderAccount() {
+  var me = state.me || {};
+  var name = me.first_name || "کاربر";
+  var handle = me.username ? "@" + me.username : "نام کاربری ندارد";
+  $("#accName").textContent = name;
+  $("#accUser").textContent = handle;
+  $("#accHandle").textContent = handle;
+  $("#accId").textContent = me.user_id || "—";
+  $("#accRefCount").textContent = fmt(me.referral_count || 0) + " نفر";
+  $("#accRefLink").value = me.referral_link || "";
+  $("#themeName").textContent = THEME_NAMES[currentTheme()];
+}
+
+function setInitials() {
+  var name = (state.me && state.me.first_name) || "";
+  var initial = name ? name.charAt(0).toUpperCase() : "•";
+  $("#userInitial").textContent = initial;
+  $("#accInitial").textContent = initial;
+  $("#userName").textContent = name || "کاربر";
+}
+
+function applyStore() {
+  var store = state.me && state.me.store_name;
+  if (store) {
+    $("#storeName").textContent = store;
+    document.title = store;
+  }
+}
+
+function renderAll() {
+  applyStore();
+  setInitials();
+  renderHome();
+  renderBuy();
+  renderPanels();
+  renderOrders();
+  renderWallet();
+  renderAccount();
+  if (state.avatarUrl) setAvatarImage(state.avatarUrl);
+}
+
+/* ================================================================
+   DATA LOADING
+   ================================================================ */
+var reloadSeq = 0;
+async function reloadAll() {
+  var seq = ++reloadSeq;
+  // خطای یک بخش نباید کل صفحه را بخواباند؛ هر بخش جداگانه به‌روز می‌شود.
+  var r = await Promise.allSettled([api("me"), api("panels"), api("orders"), api("products"), api("transactions")]);
+  if (seq !== reloadSeq) return; // فقط تازه‌ترین بارگذاری وضعیت را می‌نویسد
+  if (r[0].status === "rejected") throw r[0].reason; // هویت/نشست از «me» مشخص می‌شود
+  state.me = r[0].value;
+  if (r[1].status === "fulfilled") state.panels = r[1].value.panels || [];
+  if (r[2].status === "fulfilled") {
+    state.orders = r[2].value.orders || [];
+    state.ordersTotal = Number(r[2].value.total != null ? r[2].value.total : state.orders.length) || 0;
+  }
+  if (r[3].status === "fulfilled") {
+    state.products = r[3].value.products || [];
+    state.plans = r[3].value.plans || [];
+  }
+  if (r[4].status === "fulfilled") state.tx = r[4].value.items || [];
+  state.payment = null; // اطلاعات کارت در هر بارگذاری تازه گرفته می‌شود
+  state.loaded = true;
+  renderAll();
+}
+
+async function getPayment() {
+  state.payment = await api("payment"); // شماره کارت ممکن است عوض شده باشد؛ همیشه تازه گرفته می‌شود
+  return state.payment;
+}
+
+function setAvatarImage(url) {
+  $$("#userAvatar, #accAvatar").forEach(function (slot) {
+    var img = slot.querySelector("img");
+    if (!img) {
+      img = document.createElement("img");
+      img.alt = "";
+      slot.appendChild(img);
     }
-    return '<div class="item">'+inner+'</div>';
-  }).join("") : '<div class="empty">'+ICON.inbox+'<div>تراکنشی ثبت نشده است.</div></div>';
-}
-
-function openPending(cid, amount){
-  var online = !!((S.me||{}).online_enabled);
-  sheet('<h3>درخواست شارژ در انتظار پرداخت</h3><div class="sub">مبلغ '+money(amount)+'</div>'+
-    (online ? '<button class="btn primary" id="resumeOnline">پرداخت آنلاین</button>' : '')+
-    '<button class="btn" id="resumeReceipt">'+ICON.upload+'<span>ارسال رسید کارت به کارت</span></button>'+
-    '<button class="btn" id="cancelCharge" style="color:var(--bad)">لغو درخواست</button>');
-  if (online) $("#resumeOnline").onclick = function(){ resumeOnline(cid, this); };
-  $("#resumeReceipt").onclick = async function(){
-    try{
-      if (!S.payment) S.payment = await api("payment");
-      openReceipt(cid, amount);
-    }catch(e){ toast(e.message); }
-  };
-  $("#cancelCharge").onclick = function(){ cancelCharge(cid, this); };
-}
-
-async function resumeOnline(cid, el){
-  el.disabled = true;
-  try{
-    var r = await api("wallet/resume", {method:"POST", json:true, body: JSON.stringify({charge_id:cid})});
-    closeSheet();
-    if (tg && tg.openLink) tg.openLink(r.url); else window.location.href = r.url;
-  }catch(e){ haptic(false); toast(e.message); el.disabled = false; }
-}
-
-async function cancelCharge(cid, el){
-  el.disabled = true;
-  try{
-    var r = await api("wallet/cancel", {method:"POST", json:true, body: JSON.stringify({charge_id:cid})});
-    haptic(true); closeSheet(); toast(r.message || "درخواست لغو شد");
-    await refresh();
-  }catch(e){ haptic(false); toast(e.message); el.disabled = false; }
-}
-
-function renderAccount(){
-  var me = S.me || {};
-  $("#pName").textContent = me.first_name || UNSAFE.first_name || "کاربر";
-  $("#pUser").textContent = me.username ? "@"+me.username : "بدون نام کاربری";
-  $("#pId").textContent = me.user_id || "—";
-  $("#pHandle").textContent = me.username ? "@"+me.username : "ثبت نشده";
-  $("#rCount").textContent = fa(me.referral_count||0);
-  $("#rTotal").textContent = money(me.referral_reward_total||0);
-  $("#refLink").textContent = me.referral_link || "—";
-}
-
-function loadAvatar(){
-  refreshInit();
-  if (!hasAuth()) return;
-  fetch("api/avatar", {headers:authHeaders(), cache:"no-store"}).then(function(r){
-    if (!r.ok) throw new Error("no photo"); return r.blob();
-  }).then(function(b){
-    var img = document.createElement("img"); img.alt = "";
-    img.src = URL.createObjectURL(b);
-    var slot = $("#avatar"); slot.innerHTML = ""; slot.appendChild(img);
-  }).catch(function(){});
-}
-
-/* ---------- sheets ---------- */
-function sheet(html){ $("#sheet").innerHTML = '<div class="grab"></div>'+html; $("#scrim").classList.add("on"); }
-function closeSheet(){ $("#scrim").classList.remove("on"); }
-
-var appliedCode = "";
-function openBuy(id){
-  var p = S.products.find(function(x){ return Number(x.id)===Number(id); }); if (!p) return;
-  appliedCode = "";
-  renderBuySheet(p, null);
-}
-function renderBuySheet(p, info){
-  var price = info ? Number(info.price) : Number(p.price);
-  var bal = Number((S.me||{}).balance||0), enough = bal >= price;
-  sheet('<h3>'+esc(p.name)+'</h3><div class="sub">تأیید خرید پلن</div>'+
-    '<div class="kvs">'+
-      '<div class="kv"><span>قیمت پلن</span><b>'+money(p.price)+'</b></div>'+
-      (info ? '<div class="kv"><span>تخفیف ('+fa(info.percent)+'٪)</span><b>'+money(info.discount)+'</b></div>' : '')+
-      '<div class="kv"><span>مبلغ قابل پرداخت</span><b>'+money(price)+'</b></div>'+
-      '<div class="kv"><span>موجودی کیف پول</span><b>'+money(bal)+'</b></div>'+
-    '</div>'+
-    '<div class="codebox"><input class="field ltr" id="dcode" placeholder="کد تخفیف" value="'+esc(appliedCode)+'"><button class="btn" id="dapply">'+(info?'تغییر':'اعمال')+'</button></div>'+
-    (enough ? '<button class="btn primary" id="payNow" style="margin-top:12px">پرداخت از کیف پول</button>'
-            : '<div class="note">موجودی کیف پول برای این خرید کافی نیست.</div><button class="btn primary" id="chargeNow">افزایش موجودی</button>'));
-  $("#dapply").onclick = function(){ applyCode(p, $("#dcode").value.trim(), this); };
-  if (enough) $("#payNow").onclick = function(){ payWallet(p.id, this); };
-  else $("#chargeNow").onclick = function(){ closeSheet(); openAmount(); };
-}
-async function applyCode(p, code, el){
-  if (!code) { appliedCode = ""; renderBuySheet(p, null); return; }
-  el.disabled = true;
-  try{
-    var r = await api("discount/check", {method:"POST", json:true, body: JSON.stringify({product_id:Number(p.id), code:code})});
-    appliedCode = code;
-    renderBuySheet(p, r);
-    haptic(true);
-  }catch(e){ haptic(false); toast(e.message); el.disabled = false; }
-}
-async function payWallet(id, el){
-  el.disabled = true; el.textContent = "در حال پردازش…";
-  try{
-    var r = await api("buy", {method:"POST", json:true, body: JSON.stringify({product_id:Number(id), discount_code: appliedCode})});
-    haptic(true); closeSheet(); toast(r.message || "خرید ثبت شد");
-    await refresh(); go("panels");
-  }catch(e){ haptic(false); toast(e.message); el.disabled = false; el.textContent = "پرداخت از کیف پول"; }
-}
-
-function openAmount(){
-  sheet('<h3>افزایش موجودی</h3><div class="sub">مبلغ مورد نظر را به تومان وارد کنید. حداقل 1,000 تومان.</div>'+
-    '<input class="field ltr" id="amt" inputmode="numeric" placeholder="100000">'+
-    '<button class="btn primary" id="amtGo">ادامه</button>');
-  $("#amt").addEventListener("input", function(){ var d = this.value.replace(/[^\d]/g,""); this.value = d ? Number(d).toLocaleString("en-US") : ""; });
-  $("#amtGo").onclick = function(){
-    var v = Number(String($("#amt").value).replace(/[^\d]/g,""));
-    if (v < 1000) return toast("حداقل مبلغ 1,000 تومان است");
-    chooseMethod(v);
-  };
-}
-
-function chooseMethod(v){
-  var online = !!((S.me||{}).online_enabled);
-  sheet('<h3>روش پرداخت</h3><div class="sub">مبلغ '+money(v)+' را به یکی از روش‌های زیر پرداخت کنید.</div>'+
-    (online ? '<button class="btn primary" id="payOnline">'+ICON.globe+'<span>پرداخت آنلاین</span></button>' : '')+
-    '<button class="btn" id="payCard">'+ICON.upload+'<span>واریز به کارت و ارسال رسید</span></button>');
-  if (online) $("#payOnline").onclick = function(){ payOnline(v, this); };
-  $("#payCard").onclick = function(){ startReceipt(v, this); };
-}
-
-async function payOnline(v, el){
-  el.disabled = true;
-  try{
-    var r = await api("wallet/online", {method:"POST", json:true, body: JSON.stringify({amount:v})});
-    closeSheet();
-    if (tg && tg.openLink) tg.openLink(r.url); else window.location.href = r.url;
-    refresh();
-  }catch(e){ haptic(false); toast(e.message); el.disabled = false; }
-}
-
-async function startReceipt(v, el){
-  el.disabled = true;
-  try{
-    var r = await api("wallet/add", {method:"POST", json:true, body: JSON.stringify({amount:v})});
-    if (!S.payment) S.payment = await api("payment");
-    openReceipt(r.charge_id, v);
-  }catch(e){ toast(e.message); el.disabled = false; }
-}
-
-function openReceipt(cid, amount){
-  var p = S.payment || {};
-  sheet('<h3>ارسال رسید</h3><div class="sub">مبلغ '+money(amount)+' را به شماره کارت زیر واریز کنید و تصویر رسید را بارگذاری کنید.</div>'+
-    '<div class="kvs"><div class="kv"><span>شماره کارت</span><b class="ltr">'+esc(p.card||"—")+'</b></div><div class="kv"><span>به نام</span><b>'+esc(p.owner||"—")+'</b></div></div>'+
-    '<label class="file" id="pick">'+ICON.upload+'<span id="fname">انتخاب تصویر رسید</span><input type="file" id="rcpt" accept="image/*" hidden></label>'+
-    '<button class="btn primary" id="rcptGo" disabled>ارسال رسید</button>');
-  $("#rcpt").onchange = function(){
-    var f = this.files && this.files[0]; if (!f) return;
-    if (f.size > 2*1024*1024) { toast("حجم رسید بیشتر از 2 مگابایت است"); this.value = ""; return; }
-    $("#fname").textContent = f.name; $("#rcptGo").disabled = false;
-  };
-  $("#rcptGo").onclick = async function(){
-    var f = $("#rcpt").files[0]; if (!f) return;
-    this.disabled = true; this.textContent = "در حال ارسال…";
-    var fd = new FormData(); fd.append("charge_id", cid); fd.append("receipt", f);
-    try{
-      var res = await fetch("api/wallet/receipt", {method:"POST", headers:authHeaders(), body:fd, cache:"no-store"});
-      var d = await res.json().catch(function(){ return {}; });
-      if (!res.ok || d.ok===false) throw new Error(d.error || "ارسال رسید ناموفق بود");
-      haptic(true); closeSheet(); toast(d.message || "رسید ارسال شد");
-      refresh();
-    }catch(e){ haptic(false); toast(e.message); this.disabled = false; this.textContent = "ارسال رسید"; }
-  };
-}
-
-function detailRows(text){
-  return String(text||"").split(/\r?\n/).map(function(l){ return l.trim(); }).filter(Boolean).map(function(l){
-    var i = l.indexOf(":");
-    return i < 0 ? {k:"", v:l} : {k:l.slice(0,i).trim(), v:l.slice(i+1).trim()};
+    img.src = url;
   });
 }
-function openPanel(id){
-  var p = S.panels.find(function(x){ return Number(x.id)===Number(id); }); if (!p) return;
-  var rows = detailRows(p.details);
-  var body = rows.length ? rows.map(function(r){
-    return '<div class="kv kv-stack">'+(r.k ? '<span class="k">'+esc(r.k)+'</span>' : '')+
-      '<b class="val" style="direction:ltr;unicode-bidi:isolate;text-align:left;word-break:break-all">'+esc(r.v)+'</b></div>';
-  }).join("") : '<div class="empty">اطلاعاتی ثبت نشده است.</div>';
-  sheet('<h3>'+esc(p.title||"پنل")+'</h3><div class="sub">'+tag(p.status)+' '+esc(p.created_at||"")+'</div>'+
-    '<div class="kvs">'+body+'</div>'+
-    '<button class="btn" id="cpPanel">کپی اطلاعات</button>');
-  $("#cpPanel").onclick = function(){ copy(p.details||""); };
+async function loadAvatar() {
+  try {
+    var res = await fetch(API + "avatar", { headers: authHeaders(), cache: "no-store" });
+    if (!res.ok) return;
+    var blob = await res.blob();
+    if (state.avatarUrl) URL.revokeObjectURL(state.avatarUrl);
+    state.avatarUrl = URL.createObjectURL(blob);
+    setAvatarImage(state.avatarUrl);
+  } catch (e) { /* the initial letter stays visible */ }
 }
 
-function openSupport(){
-  sheet('<h3>پشتیبانی</h3><div class="sub">پیام خود را بنویسید. پاسخ مدیریت در ربات برای شما ارسال می‌شود.</div>'+
-    '<textarea class="field" id="supMsg" placeholder="متن پیام"></textarea>'+
-    '<button class="btn primary" id="supGo">ارسال پیام</button>');
-  $("#supGo").onclick = async function(){
-    var m = $("#supMsg").value.trim(); if (!m) return toast("متن پیام را وارد کنید");
-    this.disabled = true;
-    try{
-      var r = await api("support", {method:"POST", json:true, body: JSON.stringify({message:m})});
-      haptic(true); closeSheet(); toast(r.message || "پیام ثبت شد");
-    }catch(e){ haptic(false); toast(e.message); this.disabled = false; }
-  };
-}
-
-async function openFaq(){
-  sheet('<h3>سوالات متداول</h3><div class="sub">پاسخ هر سوال را ببینید.</div><div class="kvs" id="faqList" style="padding:0"><div class="empty">در حال دریافت…</div></div>');
-  try{
-    if (!S.faqs) S.faqs = (await api("faqs")).faqs || [];
-    $("#faqList").innerHTML = S.faqs.length ? S.faqs.map(function(f){
-      return '<details class="faq"><summary>'+esc(f.question)+'</summary><p>'+esc(f.answer)+'</p></details>';
-    }).join("") : '<div class="empty">موردی ثبت نشده است.</div>';
-  }catch(e){ $("#faqList").innerHTML = '<div class="empty">'+esc(e.message)+'</div>'; }
-}
-
-function copy(text){
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(function(){ haptic(true); toast("کپی شد"); }, function(){ toast("کپی انجام نشد"); });
-  } else toast("کپی انجام نشد");
-}
-
-async function requestTest(){
-  try{
-    var r = await api("test", {method:"POST", json:true, body:"{}"});
-    haptic(true); toast(r.message || "درخواست ثبت شد");
-  }catch(e){ haptic(false); toast(e.message); }
-}
-
-/* ---------- events ---------- */
-document.addEventListener("click", function(e){
-  var t = e.target, el;
-  if ((el = t.closest("[data-go]"))) { go(el.getAttribute("data-go"), el.getAttribute("data-tab")); return; }
-  if ((el = t.closest("[data-act]"))) {
-    var a = el.getAttribute("data-act");
-    if (a==="charge") openAmount(); else if (a==="support") openSupport(); else if (a==="faq") openFaq(); else if (a==="test") requestTest();
-    return;
+/* ================================================================
+   SHEETS
+   ================================================================ */
+var lastFocus = null;
+function openSheet(html, focusSel) {
+  lastFocus = document.activeElement;
+  $("#sheet").innerHTML = '<div class="grab" aria-hidden="true"></div>' + html;
+  $("#scrim").classList.add("on");
+  $("#scrim").setAttribute("aria-hidden", "false");
+  if (focusSel) {
+    var el = $(focusSel, $("#sheet"));
+    if (el) setTimeout(function () { el.focus(); }, 60);
   }
-  if ((el = t.closest("[data-charge]"))) { openPending(el.getAttribute("data-charge"), Number(el.getAttribute("data-amount"))); return; }
-  if ((el = t.closest("#planSeg button"))) { S.plan = Number(el.getAttribute("data-plan")); renderBuy(); return; }
-  if ((el = t.closest("[data-buy]"))) { openBuy(el.getAttribute("data-buy")); return; }
-  if ((el = t.closest("[data-panel]"))) { openPanel(el.getAttribute("data-panel")); return; }
-  if (t.closest("#themeBtn") || t.closest("#themeRow")) { setTheme(currentTheme()==="light" ? "dark" : "light"); return; }
-  if (t.closest("[data-copy-id]")) { copy(String((S.me||{}).user_id||"")); return; }
-  if (t.closest("#refCopy")) { copy((S.me||{}).referral_link||""); return; }
-  if (t.id === "scrim") closeSheet();
-});
-
-async function refresh(){
-  var r = await Promise.all([api("me"), api("panels"), api("orders"), api("products"), api("transactions")]);
-  S.me = r[0]; S.panels = r[1].panels||[]; S.orders = r[2].orders||[]; S.products = r[3].products||[]; S.plans = r[3].plans||[]; S.tx = r[4].items||[];
-  if (S.me.store_name) { $("#storeName").textContent = S.me.store_name; document.title = S.me.store_name; }
-  renderHome(); renderBuy(); renderAccount();
+}
+function closeSheet() {
+  $("#scrim").classList.remove("on");
+  $("#scrim").setAttribute("aria-hidden", "true");
+  if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+  lastFocus = null;
+}
+function openPayment(url) {
+  if (typeof url !== "string" || !/^https:\/\//i.test(url)) {
+    return toast("لینک پرداخت معتبر نیست؛ دوباره تلاش کنید.");
+  }
+  closeSheet();
+  if (tg && typeof tg.openLink === "function") tg.openLink(url);
+  else window.open(url, "_blank", "noopener");
+  toast("پس از پرداخت موفق، موجودی‌تان خودکار شارژ می‌شود.");
 }
 
-async function boot(){
-  refreshInit();
-  var tok = "";
-  try { tok = new URLSearchParams(location.search).get("t") || ""; } catch(e) { tok = ""; }
-  if (tok) {
-    try {
-      var r = await fetch("api/auth", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({t: tok}), cache:"no-store"});
-      var d = await r.json();
-      if (d.ok && d.session) {
-        SESS = d.session;
-        try { localStorage.setItem("ps_session", SESS); } catch(e) {}
-      } else {
-        toast(d.error || "ورود ناموفق بود.");
+/* ---------- Purchase ---------- */
+var pendingBuy = null; // خرید نیمه‌کاره هنگام رفتن به شارژ کیف پول حفظ می‌شود.
+
+function usernameModeOf(product) {
+  var mode = product && product.username_mode;
+  return mode === "customer" || mode === "choice" ? mode : "random";
+}
+
+var USERNAME_RESERVED = ["admin", "administrator", "root", "owner", "support", "test", "system", "api",
+  "panel", "simorgh", "simorghbot", "nexora", "pasarguard", "manager", "operator",
+  "user", "users", "guest", "demo", "null", "undefined", "webmaster", "moderator"];
+var USERNAME_HINT = "نام کاربری باید ۳ تا ۳۴ نویسه، با حرف انگلیسی شروع شود و فقط حرف و عدد انگلیسی و _ و - و . داشته باشد.";
+
+/* اعتبارسنجی سمت کلاینت؛ رشته‌ی خالی یعنی معتبر است. */
+function validateUsername(name) {
+  name = String(name || "").trim();
+  if (name.length < 3 || name.length > 34) return "نام کاربری باید بین ۳ تا ۳۴ نویسه باشد.";
+  if (!/^[A-Za-z][A-Za-z0-9_.\-]*$/.test(name)) {
+    return "نام کاربری باید با حرف انگلیسی شروع شود و فقط حرف و عدد انگلیسی و _ و - و . داشته باشد.";
+  }
+  if (USERNAME_RESERVED.indexOf(name.toLowerCase()) >= 0) {
+    return "این نام کاربری رزرو شده است؛ نام دیگری انتخاب کنید.";
+  }
+  return "";
+}
+
+function usernameError(message, code) {
+  var e = new Error(message);
+  e.code = code || "username_invalid";
+  return e;
+}
+function isUsernameError(e) {
+  return !!(e && typeof e.code === "string" && e.code.indexOf("username_") === 0);
+}
+
+/* نام انتخابی نهایی این خرید؛ خالی یعنی نام تصادفی ساخته می‌شود. */
+function chosenUsernameOf(ctx) {
+  var mode = usernameModeOf(ctx.product);
+  if (mode === "customer" || (mode === "choice" && ctx.usernameKind === "customer")) {
+    return String(ctx.username || "").trim();
+  }
+  return "";
+}
+
+/* مقادیر تایپ‌شده‌ی فرم خرید پیش از هر بازسازی شیت در ctx نگه داشته می‌شود. */
+function syncBuyInputs(ctx) {
+  var uname = $("#uname");
+  if (uname) ctx.username = uname.value;
+  var dcode = $("#dcode");
+  if (dcode) ctx.codeDraft = dcode.value;
+}
+
+/*
+ * پیش از پرداخت: اعتبارسنجی کلاینت و بررسی آزاد بودن نام روی پنل.
+ * خطا با کد username_* برمی‌گردد تا همان شیت با همه‌ی انتخاب‌ها بماند و نام اصلاح شود.
+ */
+async function ensureUsernameAvailable(ctx) {
+  var mode = usernameModeOf(ctx.product);
+  if (mode === "random" || (mode === "choice" && ctx.usernameKind !== "customer")) return "";
+  var name = chosenUsernameOf(ctx);
+  if (!name) throw usernameError("نام کاربری دلخواه را وارد کنید.");
+  var err = validateUsername(name);
+  if (err) throw usernameError(err);
+  var r = await api("username/check", {
+    method: "POST",
+    body: { product_id: Number(ctx.product.id), username: name }
+  });
+  if (r.available === true) return name;
+  throw usernameError(
+    r.error || "بررسی نام کاربری روی پنل انجام نشد؛ چند لحظه دیگر دوباره تلاش کنید.",
+    r.code || "username_unavailable");
+}
+
+function openBuy(productId) {
+  var p = findProduct(productId);
+  if (!p) return toast("این محصول دیگر در دسترس نیست.");
+  if (pendingBuy && String(pendingBuy.product.id) === String(p.id)) {
+    var ctx = pendingBuy;
+    pendingBuy = null;
+    ctx.product = p;
+    if (!ctx.discount) ctx.price = Number(p.price);
+    return renderBuySheet(ctx);
+  }
+  pendingBuy = null;
+  renderBuySheet({
+    product: p, code: "", codeDraft: "", price: Number(p.price), discount: 0, percent: 0,
+    usernameKind: "random", username: "", usernameError: "",
+    idem: idemKey(), idemCard: idemKey()
+  });
+}
+
+function renderBuySheet(ctx) {
+  var bal = balance();
+  var enough = bal >= ctx.price;
+  var mode = usernameModeOf(ctx.product);
+  var showUsernameInput = mode === "customer" || (mode === "choice" && ctx.usernameKind === "customer");
+
+  var usernameHtml = "";
+  if (mode !== "random") {
+    usernameHtml = '<div class="uname-box">' +
+      '<span class="uname-label">نام کاربری نمایندگی</span>' +
+      (mode === "choice"
+        ? '<div class="seg" role="tablist">' +
+            '<button class="seg-btn' + (ctx.usernameKind !== "customer" ? " on" : "") + '" type="button" data-uname-kind="random">تصادفی</button>' +
+            '<button class="seg-btn' + (ctx.usernameKind === "customer" ? " on" : "") + '" type="button" data-uname-kind="customer">دلخواه من</button>' +
+          "</div>"
+        : "") +
+      (showUsernameInput
+        ? '<input class="field ltr" id="uname" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="34" placeholder="مثلاً ali_shop" aria-label="نام کاربری دلخواه" value="' + esc(ctx.username || "") + '">' +
+          '<div class="uname-msg' + (ctx.usernameError ? " bad" : "") + '" id="unameMsg">' +
+            esc(ctx.usernameError || USERNAME_HINT) + "</div>"
+        : '<div class="uname-msg">نام کاربری نمایندگی به‌صورت تصادفی ساخته می‌شود.</div>') +
+    "</div>";
+  }
+
+  var html = "<h3>" + esc(ctx.product.name) + '</h3><p class="sub">پرداخت از موجودی کیف پول یا کارت‌به‌کارت</p>' +
+    '<div class="kvs">' +
+      '<div class="kv"><span>قیمت</span><b>' + money(ctx.product.price) + "</b></div>" +
+      (ctx.discount > 0 ? '<div class="kv"><span>تخفیف (' + fmt(ctx.percent) + '٪)</span><b class="pos">−' + money(ctx.discount) + "</b></div>" : "") +
+      '<div class="kv"><span>مبلغ نهایی</span><b>' + money(ctx.price) + "</b></div>" +
+      '<div class="kv"><span>موجودی کیف پول</span><b>' + money(bal) + "</b></div>" +
+    "</div>" +
+    usernameHtml +
+    '<div class="codebox">' +
+      '<input class="field ltr" id="dcode" autocomplete="off" placeholder="کد تخفیف" value="' + esc(ctx.codeDraft != null && ctx.codeDraft !== "" ? ctx.codeDraft : ctx.code) + '">' +
+      '<button class="btn" id="dapply" type="button">اعمال</button>' +
+    "</div>" +
+    (enough
+      ? '<button class="btn primary" id="payNow" type="button">پرداخت از کیف پول</button>'
+      : '<div class="note">موجودی کیف پول کافی نیست؛ ' + money(ctx.price - bal) + " دیگر لازم است.</div>" +
+        '<button class="btn primary" id="chargeNow" type="button">افزایش موجودی</button>') +
+    (ctx.price > 0
+      ? '<button class="btn" id="payCardOrder" type="button">پرداخت کارت‌به‌کارت</button>'
+      : "");
+
+  openSheet(html, showUsernameInput && ctx.usernameError ? "#uname" : "#dcode");
+
+  $$("[data-uname-kind]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      syncBuyInputs(ctx);
+      ctx.usernameKind = this.getAttribute("data-uname-kind") === "customer" ? "customer" : "random";
+      ctx.usernameError = "";
+      renderBuySheet(ctx);
+      if (ctx.usernameKind === "customer") {
+        var input = $("#uname");
+        if (input) input.focus();
       }
-    } catch(e) { toast("اتصال به سرور برقرار نشد."); }
-    try { history.replaceState(null, "", location.pathname); } catch(e) {}
+    });
+  });
+
+  var unameInput = $("#uname");
+  if (unameInput) {
+    unameInput.addEventListener("input", function () {
+      ctx.username = this.value;
+      if (ctx.usernameError) {
+        ctx.usernameError = "";
+        var msg = $("#unameMsg");
+        if (msg) { msg.textContent = USERNAME_HINT; msg.classList.remove("bad"); }
+      }
+    });
   }
-  if (!hasAuth()) {
-    $("#splash").classList.add("off");
-    $("#main").insertAdjacentHTML("afterbegin", '<div class="note">برای ورود، از دکمه‌ی «ورود به مینی‌اپ» داخل ربات استفاده کنید.</div>');
-    return;
-  }
-  try{ await refresh(); loadAvatar(); }
-  catch(e){
-    var msg = (e && e.message) || "خطا در ارتباط با سرور";
-    // نشست ذخیره‌شده‌ای که دیگر معتبر نیست پاک می‌شود تا ورود تازه از ربات کار کند
-    if (/نشست|داخل ربات/.test(msg)) {
-      SESS = "";
-      try { localStorage.removeItem("ps_session"); } catch(x) {}
-      $("#main").insertAdjacentHTML("afterbegin", '<div class="note">نشست شما منقضی شده است. از دکمه‌ی «ورود به مینی‌اپ» داخل ربات دوباره وارد شوید.</div>');
+
+  // ویرایش کد پس از اعمال، تخفیف قبلی را باطل می‌کند تا مبلغ دیده‌شده با مبلغ پرداختی یکی باشد.
+  $("#dcode").addEventListener("input", function () {
+    ctx.codeDraft = this.value;
+    if ((ctx.code || ctx.discount > 0) && this.value.trim() !== ctx.code) {
+      var typed = this.value;
+      syncBuyInputs(ctx);
+      ctx.code = ""; ctx.price = Number(ctx.product.price); ctx.discount = 0; ctx.percent = 0;
+      ctx.codeDraft = typed;
+      renderBuySheet(ctx);
+      var input = $("#dcode");
+      input.value = typed;
+      input.focus();
+      try { input.setSelectionRange(typed.length, typed.length); } catch (e) {}
+      toast("کد تخفیف برداشته شد؛ برای کد جدید «اعمال» را بزنید.");
     }
-    toast(msg);
+  });
+
+  $("#dapply").addEventListener("click", function () {
+    syncBuyInputs(ctx);
+    var code = $("#dcode").value.trim();
+    var btn = this;
+    if (!code) {
+      ctx.code = ""; ctx.codeDraft = ""; ctx.price = Number(ctx.product.price); ctx.discount = 0; ctx.percent = 0;
+      return renderBuySheet(ctx);
+    }
+    run(btn, async function () {
+      var r = await api("discount/check", { method: "POST", body: { product_id: Number(ctx.product.id), code: code } });
+      ctx.code = r.code || code;
+      ctx.codeDraft = ctx.code;
+      ctx.price = Number(r.price);
+      ctx.discount = Number(r.discount);
+      ctx.percent = Number(r.percent);
+      renderBuySheet(ctx);
+      toast("کد تخفیف اعمال شد.");
+    });
+  });
+
+  /* خطای نام کاربری: شیت با محصول، کد تخفیف و نام تایپ‌شده می‌ماند تا همان‌جا اصلاح شود. */
+  function showUsernameError(e) {
+    haptic(false);
+    ctx.usernameError = e.message;
+    renderBuySheet(ctx);
+    var input = $("#uname");
+    if (input) {
+      input.focus();
+      try { input.setSelectionRange(input.value.length, input.value.length); } catch (x) {}
+    }
   }
-  finally{ $("#splash").classList.add("off"); }
+
+  if (enough) {
+    $("#payNow").addEventListener("click", function () {
+      syncBuyInputs(ctx);
+      var btn = this;
+      run(btn, async function () {
+        try {
+          var chosen = await ensureUsernameAvailable(ctx);
+          ctx.usernameError = "";
+          var r = await api("buy", { method: "POST", body: {
+            product_id: Number(ctx.product.id), discount_code: ctx.code,
+            username: chosen, idempotency_key: ctx.idem
+          } });
+          pendingBuy = null;
+          haptic(true);
+          closeSheet();
+          toast(r.message || "خرید ثبت شد.");
+          await reloadAll();
+          go("panels");
+        } catch (e) {
+          if (isUsernameError(e)) return showUsernameError(e);
+          throw e;
+        }
+      });
+    });
+  } else {
+    $("#chargeNow").addEventListener("click", function () {
+      syncBuyInputs(ctx);
+      pendingBuy = ctx; // نام و کد تخفیف پس از شارژ، با بازکردن دوباره‌ی همین محصول برمی‌گردند.
+      openCharge(ctx.price - bal);
+    });
+  }
+
+  var cardBtn = $("#payCardOrder");
+  if (cardBtn) {
+    cardBtn.addEventListener("click", function () {
+      syncBuyInputs(ctx);
+      var btn = this;
+      run(btn, async function () {
+        try {
+          // اطلاعات کارت پیش از بررسی نام و ساخت سفارش گرفته می‌شود تا سفارش سرگردان ساخته نشود.
+          var payment = await getPayment();
+          if (!payment || !payment.card || payment.card === "ثبت نشده" || !payment.owner || payment.owner === "ثبت نشده") {
+            throw new Error("پرداخت کارت‌به‌کارت فعلاً فعال نیست؛ از موجودی کیف پول پرداخت کنید.");
+          }
+          var chosen = await ensureUsernameAvailable(ctx);
+          ctx.usernameError = "";
+          var r = await api("buy/card", { method: "POST", body: {
+            product_id: Number(ctx.product.id), discount_code: ctx.code,
+            username: chosen, idempotency_key: ctx.idemCard
+          } });
+          pendingBuy = null;
+          haptic(true);
+          await reloadAll();
+          await openReceipt(r.order_id, Number(r.amount != null ? r.amount : ctx.price), true);
+        } catch (e) {
+          if (isUsernameError(e)) return showUsernameError(e);
+          throw e;
+        }
+      });
+    });
+  }
 }
 
-if (tg) { try{ tg.ready(); tg.expand(); if (tg.disableVerticalSwipes) tg.disableVerticalSwipes(); }catch(e){} }
-var saved = null; try{ saved = localStorage.getItem("ps_theme"); }catch(e){}
-setTheme(saved || ((tg && tg.colorScheme==="light") ? "light" : "dark"));
-boot();
+/* ---------- نام تازه برای سفارش گرفته‌شده ---------- */
+function openOrderUsername(orderId) {
+  var order = state.orders.find(function (o) { return String(o.id) === String(orderId); });
+  if (!order) return toast("این سفارش پیدا نشد؛ فهرست سفارش‌ها را تازه‌سازی کنید.");
+  var html = "<h3>انتخاب نام کاربری تازه</h3>" +
+    '<p class="sub">نام کاربری قبلی' +
+      (order.chosen_username ? ' (<span class="ltr">' + esc(order.chosen_username) + "</span>)" : "") +
+      " روی پنل گرفته شده است. پرداخت و سفارش شما حفظ شده است؛ نام تازه‌ای انتخاب کنید تا ساخت نمایندگی ادامه پیدا کند.</p>" +
+    '<input class="field ltr" id="unameNew" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="34" placeholder="مثلاً ali_shop" aria-label="نام کاربری تازه">' +
+    '<div class="uname-msg" id="unameNewMsg" style="margin-bottom:12px">' + esc(USERNAME_HINT) + "</div>" +
+    '<button class="btn primary" id="unameNewGo" type="button">ثبت نام و ادامه‌ی ساخت</button>';
+  openSheet(html, "#unameNew");
+
+  var input = $("#unameNew"), msg = $("#unameNewMsg");
+  function showError(text) {
+    haptic(false);
+    msg.textContent = text;
+    msg.classList.add("bad");
+    input.focus();
+  }
+  input.addEventListener("input", function () {
+    msg.textContent = USERNAME_HINT;
+    msg.classList.remove("bad");
+  });
+
+  $("#unameNewGo").addEventListener("click", function () {
+    var name = input.value.trim();
+    var err = validateUsername(name);
+    if (err) return showError(err);
+    run(this, async function () {
+      try {
+        var r = await api("orders/username", { method: "POST", body: { order_id: String(order.id), username: name } });
+        haptic(true);
+        closeSheet();
+        toast(r.message || "نام کاربری تازه ثبت شد.");
+        await reloadAll();
+        go("panels");
+      } catch (e) {
+        if (e && e.status === 401) throw e;
+        if (isUsernameError(e)) {
+          // شیت و نام تایپ‌شده می‌مانند تا نام دیگری همان‌جا انتخاب شود.
+          showError(e.message);
+          try { await reloadAll(); } catch (x) { if (x && x.status === 401) throw x; }
+          return;
+        }
+        // نام پذیرفته شده ولی ساخت خطا داده، یا وضعیت سفارش عوض شده است؛
+        // نتیجه در فهرست سفارش‌ها دیده می‌شود و انتخاب دوباره‌ی نام لازم نیست.
+        closeSheet();
+        toast(e && e.message ? e.message : "ثبت نام انجام نشد؛ دوباره تلاش کنید.");
+        await reloadAll();
+        go("panels");
+      }
+    });
+  });
+}
+
+/* ---------- Wallet charge ---------- */
+function openCharge(prefill) {
+  var presets = [50000, 100000, 200000, 500000];
+  var html = "<h3>افزایش موجودی</h3>" +
+    '<p class="sub">مبلغ شارژ را وارد کنید؛ حداقل ' + money(MIN_CHARGE) + " است.</p>" +
+    '<div class="v-card"><div class="v-card-label">مبلغ شارژ</div>' +
+      '<input class="v-card-input" id="amt" inputmode="numeric" autocomplete="off" placeholder="مثلاً ۱۰۰٬۰۰۰" aria-label="مبلغ شارژ به تومان" value="' + (prefill ? esc(fmt(Math.ceil(prefill))) : "") + '">' +
+    "</div>" +
+    '<div class="chips">' + presets.map(function (v) {
+      return '<button class="chip" type="button" data-val="' + v + '">' + fmt(v) + "</button>";
+    }).join("") + "</div>" +
+    '<button class="btn primary" id="amtGo" type="button">ادامه</button>';
+
+  openSheet(html, "#amt");
+  var input = $("#amt");
+
+  input.addEventListener("input", function () {
+    var v = toInt(this.value);
+    this.value = v ? fmt(v) : "";
+    $$(".chip").forEach(function (c) { c.classList.remove("active"); });
+  });
+  $$(".chip").forEach(function (c) {
+    c.addEventListener("click", function () {
+      input.value = fmt(Number(this.getAttribute("data-val")));
+      $$(".chip").forEach(function (x) { x.classList.toggle("active", x === c); });
+    });
+  });
+  $("#amtGo").addEventListener("click", function () {
+    var v = toInt(input.value);
+    if (v < MIN_CHARGE) return toast("حداقل مبلغ شارژ " + money(MIN_CHARGE) + " است.");
+    if (v > MAX_CHARGE) return toast("حداکثر مبلغ شارژ " + money(MAX_CHARGE) + " است.");
+    openMethod(v);
+  });
+}
+
+function openMethod(amount) {
+  var online = !!(state.me && state.me.online_enabled);
+  var html = "<h3>روش پرداخت</h3>" +
+    '<p class="sub">مبلغ شارژ: ' + money(amount) + "</p>" +
+    (online
+      ? '<button class="pay-method" id="payOnline" type="button"><span class="glyph"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="txt"><b>پرداخت آنلاین</b><small>شارژ فوری پس از پرداخت</small></span></button>'
+      : "") +
+    '<button class="pay-method" id="payCard" type="button"><span class="glyph"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg></span><span class="txt"><b>کارت‌به‌کارت</b><small>واریز و بارگذاری رسید</small></span></button>';
+  openSheet(html);
+  var idemOnline = idemKey(), idemCard = idemKey();
+
+  if (online) {
+    $("#payOnline").addEventListener("click", function () {
+      run(this, async function () {
+        var r = await api("wallet/online", { method: "POST", body: { amount: amount, idempotency_key: idemOnline } });
+        openPayment(r.url);
+      });
+    });
+  }
+  $("#payCard").addEventListener("click", function () {
+    run(this, async function () {
+      // اطلاعات کارت پیش از ساخت شارژ گرفته می‌شود تا شارژ سرگردان ساخته نشود.
+      await getPayment();
+      var r = await api("wallet/add", { method: "POST", body: { amount: amount, idempotency_key: idemCard } });
+      await reloadAll();
+      await openReceipt(r.charge_id, amount);
+    });
+  });
+}
+
+async function openReceipt(chargeId, amount, isOrder) {
+  var p;
+  try {
+    p = await getPayment();
+  } catch (e) {
+    // شارژ/سفارش ساخته شده است؛ شناسه‌اش گم نمی‌شود و از همین‌جا قابل ادامه است.
+    openSheet("<h3>ارسال رسید</h3>" +
+      '<p class="sub">اطلاعات پرداخت بارگذاری نشد، اما ' + (isOrder ? "سفارش" : "درخواست شارژ") + 'تان با شناسه‌ی زیر ثبت شده است؛ نیازی به ساخت دوباره نیست.</p>' +
+      '<div class="kvs"><div class="kv"><span>' + (isOrder ? "شناسه‌ی سفارش" : "شناسه‌ی شارژ") + '</span><b class="ltr">' + esc(chargeId) + "</b></div>" +
+      '<div class="kv"><span>مبلغ</span><b>' + money(amount) + "</b></div></div>" +
+      '<button class="btn primary" id="rcptRetry" type="button">تلاش دوباره</button>');
+    $("#rcptRetry").addEventListener("click", function () {
+      run(this, async function () { await openReceipt(chargeId, amount, isOrder); });
+    });
+    return;
+  }
+  var html = "<h3>ارسال رسید</h3>" +
+    '<p class="sub">مبلغ ' + money(amount) + " را به کارت زیر واریز کنید، بعد تصویر رسید را بفرستید.</p>" +
+    '<div class="kvs">' +
+      '<div class="kv"><span>شماره کارت</span><b class="ltr" id="cardNo">' + esc(p.card) + "</b></div>" +
+      '<div class="kv"><span>به نام</span><b>' + esc(p.owner) + "</b></div>" +
+    "</div>" +
+    '<button class="btn" id="copyCard" type="button" style="margin-bottom:12px">کپی شماره کارت</button>' +
+    '<label class="file" id="pickLabel"><input type="file" id="rcpt" accept="image/jpeg,image/png,image/webp" hidden><span id="fname">انتخاب تصویر رسید (حداکثر ۲ مگابایت)</span></label>' +
+    '<button class="btn primary" id="rcptGo" type="button" disabled>ارسال رسید</button>';
+  openSheet(html);
+
+  $("#copyCard").addEventListener("click", function () { copyText(p.card, "شماره کارت کپی شد."); });
+
+  var picked = null;
+  $("#rcpt").addEventListener("change", function () {
+    var f = this.files && this.files[0];
+    if (!f) { picked = null; $("#rcptGo").disabled = true; return; }
+    if (RECEIPT_TYPES.indexOf(f.type) < 0) {
+      this.value = ""; picked = null; $("#rcptGo").disabled = true;
+      return toast("فقط تصویر JPG، PNG یا WEBP قابل ارسال است.");
+    }
+    if (f.size > MAX_RECEIPT_BYTES) {
+      this.value = ""; picked = null; $("#rcptGo").disabled = true;
+      return toast("حجم تصویر رسید نباید بیشتر از ۲ مگابایت باشد.");
+    }
+    picked = f;
+    $("#fname").textContent = f.name;
+    $("#pickLabel").classList.add("picked");
+    $("#rcptGo").disabled = false;
+  });
+
+  $("#rcptGo").addEventListener("click", function () {
+    if (!picked) return toast("اول تصویر رسید را انتخاب کنید.");
+    run(this, async function () {
+      var fd = new FormData();
+      fd.append(isOrder ? "order_id" : "charge_id", chargeId);
+      fd.append("receipt", picked);
+      try {
+        var r = await api(isOrder ? "orders/receipt" : "wallet/receipt", { method: "POST", form: fd });
+        haptic(true);
+        closeSheet();
+        toast(r.message || "رسید ارسال شد.");
+        await reloadAll();
+        if (isOrder) go("panels");
+      } catch (e) {
+        if (e && e.status === 401) throw e;
+        // پاسخ گمشده یا ارسال تکراری: اول وضعیت واقعی شارژ/سفارش بررسی می‌شود.
+        try { await reloadAll(); } catch (x) { if (x && x.status === 401) throw x; }
+        var t = isOrder
+          ? state.orders.find(function (x) { return String(x.id) === String(chargeId); })
+          : state.tx.find(function (x) { return String(x.id) === String(chargeId); });
+        if (t && (t.status === "waiting_admin" || t.status === "approved" || t.status === "completed")) {
+          haptic(true);
+          closeSheet();
+          return toast(t.status === "approved"
+            ? "این شارژ تأیید شده و مبلغ آن به کیف پول شما اضافه شده است."
+            : t.status === "completed"
+              ? "این سفارش تکمیل شده است."
+              : "رسید شما ارسال شده و در انتظار بررسی مدیر است.");
+        }
+        if (!e || !e.status) {
+          closeSheet();
+          return toast(isOrder
+            ? "ارسال رسید در حال بررسی است؛ چند لحظه بعد وضعیت سفارش را در «سرویس‌های من» بررسی کنید و رسید را دوباره نفرستید."
+            : "ارسال رسید در حال بررسی است؛ چند لحظه بعد وضعیت شارژ را در کیف پول بررسی کنید و رسید را دوباره نفرستید.");
+        }
+        throw e;
+      }
+    });
+  });
+}
+
+function openPendingCharge(chargeId) {
+  var t = state.tx.find(function (x) { return String(x.id) === String(chargeId); });
+  if (!t) return;
+  var online = !!(state.me && state.me.online_enabled);
+  var html = "<h3>شارژ پرداخت‌نشده</h3>" +
+    '<p class="sub">مبلغ ' + money(Math.abs(t.amount)) + " — هنوز پرداخت نشده است؛ روش پرداخت را انتخاب کنید.</p>" +
+    (online ? '<button class="btn primary" id="resumeOnline" type="button">پرداخت آنلاین</button>' : "") +
+    '<button class="btn" id="resumeCard" type="button">پرداخت کارت‌به‌کارت</button>' +
+    '<button class="btn danger" id="cancelCharge" type="button">لغو درخواست</button>';
+  openSheet(html);
+
+  if (online) {
+    $("#resumeOnline").addEventListener("click", function () {
+      run(this, async function () {
+        var r = await api("wallet/resume", { method: "POST", body: { charge_id: String(chargeId) } });
+        openPayment(r.url);
+      });
+    });
+  }
+  $("#resumeCard").addEventListener("click", function () {
+    openReceipt(String(chargeId), Math.abs(t.amount)).catch(function (e) {
+      toast(e && e.message ? e.message : "خطا در بارگذاری اطلاعات پرداخت.");
+    });
+  });
+  $("#cancelCharge").addEventListener("click", function () {
+    run(this, async function () {
+      var r = await api("wallet/cancel", { method: "POST", body: { charge_id: String(chargeId) } });
+      haptic(true);
+      closeSheet();
+      toast(r.message || "درخواست لغو شد.");
+      await reloadAll();
+    });
+  });
+}
+
+/* ---------- Panels ---------- */
+function openPanel(id) {
+  var p = state.panels.find(function (x) { return String(x.id) === String(id); });
+  if (!p) return;
+  var r = resellerOf(p);
+  var infoHtml = "";
+  if (r) {
+    var limit = Number(r.data_limit || 0);
+    var used = Number(r.used_traffic || 0);
+    infoHtml = '<div class="kvs">' +
+      '<div class="kv"><span>نوع نمایندگی</span><b>' + esc(resellerKindLabel(r)) + "</b></div>" +
+      '<div class="kv"><span>وضعیت</span><b>' + esc(r.status_label || "") + "</b></div>" +
+      '<div class="kv"><span>سهمیه‌ی حجم</span><b>' + esc(limit > 0 ? gbText(limit) : "ثبت نشده است") + "</b></div>" +
+      '<div class="kv"><span>حجم مصرف‌شده</span><b>' + esc(gbText(used)) + "</b></div>" +
+      '<div class="kv"><span>حجم باقی‌مانده</span><b>' +
+        esc(limit > 0 ? gbText(Math.max(0, limit - used)) : "ثبت نشده است") + "</b></div>" +
+      '<div class="kv"><span>سقف کاربر</span><b>' + fmt(r.max_users || 0) + " نفر</b></div>" +
+      '<div class="kv"><span>تاریخ پایان اعتبار</span><b>' + esc(expiryText(r.expires_at)) + "</b></div>" +
+      (r.panel_url ? '<div class="kv"><span>آدرس ورود پنل</span><b class="ltr">' + esc(r.panel_url) + "</b></div>" : "") +
+      (r.username ? '<div class="kv"><span>نام کاربری</span><b class="ltr">' + esc(r.username) + "</b></div>" : "") +
+      "</div>";
+  }
+  var html = "<h3>" + esc(p.title || "سرویس") + "</h3>" +
+    '<p class="sub">' + (r ? resellerStatusTag(r) : tagFor(p.status)) + " &nbsp; " + esc(p.created_at || "") + "</p>" +
+    infoHtml +
+    '<div class="details" id="pDetails">' + esc(p.details || "اطلاعات اتصال این سرویس هنوز ثبت نشده است.") + "</div>" +
+    (r ? '<button class="btn primary" id="renewNow" type="button">تمدید همین نماینده</button>' : "") +
+    '<button class="btn' + (r ? "" : " primary") + '" id="copyDetails" type="button">کپی اطلاعات اتصال</button>';
+  openSheet(html);
+  $("#copyDetails").addEventListener("click", function () { copyText(p.details || "", "اطلاعات اتصال کپی شد."); });
+  if (r) {
+    $("#renewNow").addEventListener("click", function () {
+      run(this, async function () { await openRenew(p.id); });
+    });
+  }
+}
+
+/* ---------- تمدید نمایندگی ---------- */
+async function openRenew(panelId) {
+  var p = state.panels.find(function (x) { return String(x.id) === String(panelId); });
+  var r = resellerOf(p);
+  if (!p || !r) return toast("این نمایندگی پیدا نشد؛ فهرست سرویس‌ها را تازه‌سازی کنید.");
+  var data = await api("renew/products", {
+    method: "POST",
+    body: { kind: r.kind, reseller_id: Number(r.reseller_id) }
+  });
+  var products = data.products || [];
+  var head = "<h3>تمدید نمایندگی " + esc(resellerKindLabel(r)) + "</h3>" +
+    '<p class="sub">نام کاربری نماینده: <span class="ltr">' + esc(r.username || "") + "</span><br>" +
+    esc(resellerSummary(r)) + "</p>";
+  if (!products.length) {
+    openSheet(head +
+      '<div class="note">' + esc(data.message ||
+        "برای این نمایندگی فعلاً محصول تمدیدی تعریف نشده است؛ تمدید از مینی‌اپ ممکن نیست. برای تمدید با پشتیبانی در تماس باشید.") + "</div>" +
+      '<button class="btn primary" id="renewClose" type="button">بستن</button>');
+    $("#renewClose").addEventListener("click", closeSheet);
+    return;
+  }
+  openSheet(head +
+    '<p class="sub">محصول تمدید را انتخاب کنید. حجم و مدت هر محصول جدا از هم به همین نمایندگی اضافه می‌شود.</p>' +
+    '<div class="list">' + products.map(function (product) {
+      return '<button class="row clickable" type="button" data-renew-product="' + esc(product.id) + '">' +
+        '<span class="txt"><b>' + esc(product.name || "محصول تمدید") + "</b>" +
+        '<small style="direction:rtl;text-align:right">+' + fmt(product.data_gb || 0) + " گیگابایت · +" +
+        fmt(product.days || 0) + " روز</small></span>" +
+        '<span class="side"><em>' + money(product.price) + "</em></span></button>";
+    }).join("") + "</div>");
+  $$("[data-renew-product]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var product = products.find(function (x) {
+        return String(x.id) === String(btn.getAttribute("data-renew-product"));
+      });
+      if (product) openRenewConfirm(p, r, product);
+    });
+  });
+}
+
+/* تأیید خرید تمدید با توضیح جدا و شفاف افزایش حجم و تمدید زمان. */
+function openRenewConfirm(panel, r, product) {
+  var bal = balance();
+  var price = Number(product.price || 0);
+  var enough = bal >= price;
+  var limit = Number(r.data_limit || 0);
+  var ctx = { idem: idemKey(), idemCard: idemKey() };
+  var html = "<h3>تأیید تمدید نمایندگی " + esc(resellerKindLabel(r)) + "</h3>" +
+    '<p class="sub">نام کاربری نماینده: <span class="ltr">' + esc(r.username || "") + "</span></p>" +
+    '<div class="kvs">' +
+      '<div class="kv"><span>محصول تمدید</span><b>' + esc(product.name || "") + "</b></div>" +
+      '<div class="kv"><span>افزایش حجم</span><b>+' + fmt(product.data_gb || 0) + " گیگابایت</b></div>" +
+      (limit > 0
+        ? '<div class="kv"><span>سهمیه پس از تمدید</span><b>' +
+          esc(gbText(limit + Number(product.data_gb || 0) * 1073741824)) + "</b></div>"
+        : "") +
+      '<div class="kv"><span>تمدید زمان</span><b>+' + fmt(product.days || 0) + " روز</b></div>" +
+      '<div class="kv"><span>مبلغ قابل پرداخت</span><b>' + money(price) + "</b></div>" +
+      '<div class="kv"><span>موجودی کیف پول</span><b>' + money(bal) + "</b></div>" +
+    "</div>" +
+    '<div class="note">حجم این محصول به سهمیه‌ی فعلی نمایندگی اضافه می‌شود و مدت آن جدا از حجم، ' +
+      "به اعتبار نمایندگی افزوده می‌شود؛ اگر اعتبار نمایندگی تمام شده باشد، مدت تمدید از امروز حساب می‌شود. " +
+      "حساب تازه‌ای ساخته نمی‌شود و نام کاربری و رمز عبور همان قبلی می‌ماند.</div>" +
+    (enough
+      ? '<button class="btn primary" id="renewPayNow" type="button">پرداخت از کیف پول</button>'
+      : '<div class="note">موجودی کیف پول کافی نیست؛ ' + money(price - bal) + " دیگر لازم است.</div>" +
+        '<button class="btn primary" id="renewChargeNow" type="button">افزایش موجودی</button>') +
+    (price > 0 ? '<button class="btn" id="renewPayCard" type="button">پرداخت کارت‌به‌کارت</button>' : "") +
+    '<button class="btn" id="renewBack" type="button">بازگشت به محصولات تمدید</button>';
+  openSheet(html);
+
+  $("#renewBack").addEventListener("click", function () {
+    run(this, async function () { await openRenew(panel.id); });
+  });
+
+  if (enough) {
+    $("#renewPayNow").addEventListener("click", function () {
+      run(this, async function () {
+        var res = await api("renew/buy", { method: "POST", body: {
+          kind: r.kind, reseller_id: Number(r.reseller_id),
+          product_id: Number(product.id), idempotency_key: ctx.idem
+        } });
+        haptic(true);
+        closeSheet();
+        toast(res.message || "پرداخت تمدید ثبت شد.");
+        await reloadAll();
+        go("panels");
+      });
+    });
+  } else {
+    $("#renewChargeNow").addEventListener("click", function () {
+      openCharge(price - bal);
+    });
+  }
+
+  var cardBtn = $("#renewPayCard");
+  if (cardBtn) {
+    cardBtn.addEventListener("click", function () {
+      run(this, async function () {
+        // اطلاعات کارت پیش از ساخت سفارش گرفته می‌شود تا سفارش سرگردان ساخته نشود.
+        var payment = await getPayment();
+        if (!payment || !payment.card || payment.card === "ثبت نشده" || !payment.owner || payment.owner === "ثبت نشده") {
+          throw new Error("پرداخت کارت‌به‌کارت فعلاً فعال نیست؛ از موجودی کیف پول پرداخت کنید.");
+        }
+        var res = await api("renew/card", { method: "POST", body: {
+          kind: r.kind, reseller_id: Number(r.reseller_id),
+          product_id: Number(product.id), idempotency_key: ctx.idemCard
+        } });
+        haptic(true);
+        await reloadAll();
+        // رسید سفارش از همان مسیر موجود سفارش‌ها (orders/receipt) ارسال می‌شود.
+        await openReceipt(res.order_id, Number(res.amount != null ? res.amount : price), true);
+      });
+    });
+  }
+}
+
+/* ---------- Support / FAQ / test ---------- */
+function openSupport() {
+  openSheet('<h3>پشتیبانی</h3><p class="sub">پیام خود را بنویسید؛ پاسخ از طریق ربات برای شما ارسال می‌شود.</p>' +
+    '<textarea class="field" id="supMsg" maxlength="4000" placeholder="پیامتان را بنویسید…"></textarea>' +
+    '<button class="btn primary" id="supGo" type="button">ارسال پیام</button>', "#supMsg");
+  var idem = idemKey();
+  $("#supGo").addEventListener("click", function () {
+    var text = $("#supMsg").value.trim();
+    if (!text) return toast("متن پیام را بنویسید.");
+    run(this, async function () {
+      var r = await api("support", { method: "POST", body: { message: text, idempotency_key: idem } });
+      haptic(true);
+      closeSheet();
+      toast(r.message || "پیام شما ثبت شد.");
+    });
+  });
+}
+
+async function openFaq() {
+  openSheet('<h3>پرسش‌های متداول</h3><p class="sub">پاسخ پرسش‌های رایج را اینجا ببینید.</p><div id="faqBody"><div class="empty">در حال بارگذاری…</div></div>');
+  var sheetEl = $("#sheet");
+  try {
+    if (!state.faqs) state.faqs = (await api("faqs")).faqs || [];
+    var body = $("#faqBody", sheetEl);
+    if (!body || !body.isConnected) return; // شیت عوض شده است
+    if (!state.faqs.length) { body.innerHTML = '<div class="empty">هنوز پرسشی ثبت نشده است.</div>'; return; }
+    body.innerHTML = state.faqs.map(function (f, i) {
+      return '<div class="faq-item" data-i="' + i + '">' +
+        '<button class="faq-q" type="button" data-faq aria-expanded="false"><span>' + esc(f.question) + '</span><span aria-hidden="true">+</span></button>' +
+        '<div class="faq-a">' + esc(f.answer) + "</div></div>";
+    }).join("");
+  } catch (e) {
+    var errBody = $("#faqBody", sheetEl);
+    if (errBody && errBody.isConnected) {
+      errBody.innerHTML = '<div class="empty">' + esc(e && e.message ? e.message : "دریافت پرسش‌ها انجام نشد؛ دوباره تلاش کنید.") + "</div>";
+    }
+  }
+}
+
+function requestTest(btn) {
+  run(btn, async function () {
+    var r = await api("test", { method: "POST" });
+    haptic(true);
+    toast(r.message || "درخواست تست ثبت شد.");
+  });
+}
+
+/* ================================================================
+   EVENTS
+   ================================================================ */
+function bindEvents() {
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+
+    if (t === $("#scrim")) return closeSheet();
+
+    var faq = t.closest("[data-faq]");
+    if (faq) {
+      var item = faq.parentElement;
+      var open = item.classList.toggle("open");
+      faq.setAttribute("aria-expanded", open ? "true" : "false");
+      return;
+    }
+
+    var plan = t.closest("[data-plan]");
+    if (plan) { state.planMonths = Number(plan.getAttribute("data-plan")); return renderBuy(); }
+
+    var buy = t.closest("[data-buy]");
+    if (buy) return openBuy(buy.getAttribute("data-buy"));
+
+    var renew = t.closest("[data-renew]");
+    if (renew) {
+      return run(renew, async function () { await openRenew(renew.getAttribute("data-renew")); });
+    }
+
+    var panel = t.closest("[data-panel]");
+    if (panel) return openPanel(panel.getAttribute("data-panel"));
+
+    var charge = t.closest("[data-charge]");
+    if (charge) return openPendingCharge(charge.getAttribute("data-charge"));
+
+    var orderUsername = t.closest("[data-order-username]");
+    if (orderUsername) return openOrderUsername(orderUsername.getAttribute("data-order-username"));
+
+    var orderReceipt = t.closest("[data-order-receipt]");
+    if (orderReceipt) {
+      var ord = state.orders.find(function (o) {
+        return String(o.id) === String(orderReceipt.getAttribute("data-order-receipt"));
+      });
+      if (ord) {
+        return openReceipt(String(ord.id), Math.abs(Number(ord.amount || 0)), true).catch(function (e) {
+          toast(e && e.message ? e.message : "خطا در بارگذاری اطلاعات پرداخت.");
+        });
+      }
+      return;
+    }
+
+    var page = t.closest("[data-page]");
+    if (page) return go(page.getAttribute("data-page"));
+
+    var act = t.closest("[data-action]");
+    if (!act) return;
+    switch (act.getAttribute("data-action")) {
+      case "charge":   return openCharge(0);
+      case "theme":    return cycleTheme();
+      case "support":  return openSupport();
+      case "faq":      return openFaq();
+      case "logout":
+        return run(act, async function () {
+          try { await api("logout", { method: "POST" }); } catch (e) { if (e && e.status !== 401) throw e; }
+          // پرچم خروج در همین WebView می‌ماند تا تازه‌سازی صفحه، ورود خودکار نسازد.
+          try { sessionStorage.setItem("ps_logged_out", "1"); } catch (e) {}
+          lockApp("از حساب خارج شدید. برای ورود دوباره، مینی‌اپ را از داخل ربات باز کنید.");
+        });
+      case "test":     return requestTest(act);
+      case "retry":    return boot(true);
+      case "copy-id":  return copyText(String((state.me && state.me.user_id) || ""), "شناسه کپی شد.");
+      case "copy-ref": return copyText((state.me && state.me.referral_link) || "", "لینک دعوت کپی شد.");
+    }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && $("#scrim").classList.contains("on")) closeSheet();
+  });
+
+  /* Refresh balances when the user comes back from the payment page. */
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible" && state.loaded && !state.locked) {
+      reloadAll().catch(function (err) { if (err && err.status === 401) lockApp(err.message); });
+    }
+  });
+}
+
+/* ================================================================
+   BOOT
+   ================================================================ */
+function showError(message) {
+  $("#errorMsg").textContent = message;
+  $("#errorBox").hidden = false;
+}
+function hideError() { $("#errorBox").hidden = true; }
+
+var splashStartedAt = Date.now();
+function hideSplash() {
+  var wait = Math.max(0, __BRAND_MIN_SPLASH__ - (Date.now() - splashStartedAt));
+  setTimeout(function () { $("#splash").classList.add("off"); }, wait);
+}
+
+async function boot(isRetry) {
+  if (isRetry) {
+    hideError();
+    $("#splash").classList.remove("off");
+  }
+
+  if (!isRetry) {
+    var token = "";
+    try { token = new URLSearchParams(location.search).get("t") || ""; } catch (e) {}
+    var loggedOut = false;
+    try { loggedOut = sessionStorage.getItem("ps_logged_out") === "1"; } catch (e) {}
+    if (loggedOut && !token) {
+      // خروج قبلی با تازه‌سازی خنثی نمی‌شود؛ ورود فقط با لینک تازه از ربات است.
+      lockApp("از حساب خارج شدید. برای ورود دوباره، مینی‌اپ را از داخل ربات باز کنید.");
+      hideSplash();
+      return;
+    }
+    if (token) {
+      try { sessionStorage.removeItem("ps_logged_out"); } catch (e) {} // ورود صریح تازه
+    }
+    try { state.session = localStorage.getItem("ps_session") || ""; } catch (e) {}
+    if (token) {
+      try {
+        var r = await api("auth", { method: "POST", body: { t: token } });
+        state.session = String(r.session || "");
+        try { localStorage.setItem("ps_session", state.session); } catch (e) {}
+      } catch (e) {
+        toast(e.message);
+      }
+      try { history.replaceState(null, "", location.pathname); } catch (e) {}
+    }
+  }
+
+  try {
+    await reloadAll();
+    hideError();
+    loadAvatar();
+  } catch (e) {
+    if (e && e.status === 401) lockApp(e.message);
+    else showError(e && e.message ? e.message : "ارتباط با سرور برقرار نشد؛ دوباره تلاش کنید.");
+  } finally {
+    hideSplash();
+  }
+}
+
+function init() {
+  if (tg) {
+    try { tg.ready(); tg.expand(); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem("ps_theme"); } catch (e) {}
+  setTheme(THEMES.indexOf(saved) >= 0 ? saved : "obsidian");
+
+  initNav();
+  bindEvents();
+  boot(false);
+}
+
+init();
 })();
 </script>
 </body>

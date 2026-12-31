@@ -1,13 +1,13 @@
 <?php
 /**
- * نصب‌کننده‌ی SimorghBot — فقط یک بار اجرا می‌شود.
- * ترتیب: بررسی توکن و مدیر، اتصال به پایگاه‌داده و ساخت جدول‌ها، ثبت Webhook، سپس نوشتن config.php و قفل نصب.
+ * نصب‌کننده‌ی SimorghBot؛ فقط برای نصب نخست اجرا می‌شود.
+ * ترتیب کار: بررسی توکن و مدیر اصلی، اتصال به پایگاه‌داده، ساخت جدول‌ها، نوشتن config.php و قفل نصب، و در پایان ثبت Webhook.
  */
 declare(strict_types=1);
 
 require __DIR__ . '/src/loader.php';
 
-/** خروجی صفحه‌ی نصب با سخت‌ترین سیاست‌های امنیتی مرورگر. */
+/** نمایش صفحه‌ی نصب با سیاست‌های امنیتی مرورگر. */
 function install_page(string $title, string $body): void
 {
     header('Content-Type: text/html; charset=utf-8');
@@ -15,13 +15,13 @@ function install_page(string $title, string $body): void
     header('X-Frame-Options: DENY');
     header('X-Content-Type-Options: nosniff');
     header('Referrer-Policy: no-referrer');
-    header("Content-Security-Policy: default-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
-        . "font-src https://fonts.gstatic.com; img-src 'self' data:; form-action 'self'; frame-ancestors 'none'; base-uri 'none'");
+    header("Content-Security-Policy: default-src 'none'; style-src 'self' 'unsafe-inline'; "
+        . "font-src 'self'; img-src 'self' data:; form-action 'self'; frame-ancestors 'none'; base-uri 'none'");
     header('X-Robots-Tag: noindex, nofollow');
     echo '<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8">'
         . '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
         . '<meta name="theme-color" content="#0b0b0d"><meta name="robots" content="noindex,nofollow">'
-        . '<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">'
+        . '<link href="assets/vazirmatn.css" rel="stylesheet">'
         . '<title>' . h($title) . '</title><style>'
         . ':root{--bg:#0b0b0d;--card:#131215;--line:#27241e;--text:#f1ebdd;--muted:#968d7d;--amber:#e9a53b;--amber2:#f7cc73;--ok:#8fc27a;--bad:#e26d5c}'
         . '*{box-sizing:border-box}html,body{margin:0;min-height:100%}'
@@ -51,19 +51,19 @@ function install_page(string $title, string $body): void
         . '.bar{position:fixed;inset-inline:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(11,11,13,.94);border-top:1px solid var(--line)}'
         . '.bar button{display:block;width:100%;max-width:520px;margin:0 auto;height:52px;border:0;border-radius:14px;font:inherit;font-weight:700;font-size:16px;color:#17140d;background:linear-gradient(180deg,var(--amber2),var(--amber));cursor:pointer}'
         . '</style></head><body>'
-        . '<header><img src="assets/logo.png" width="44" height="44" alt="SimorghBot"><div><h1>نصب SimorghBot</h1><p>راه‌اندازی ربات روی هاست</p></div><span class="ver">v3.4.0</span></header>'
+        . '<header><img src="assets/logo.png" width="44" height="44" alt="SimorghBot"><div><h1>نصب SimorghBot</h1><p>راه‌اندازی فروشگاه تلگرامی روی هاست شما</p></div><span class="ver">v3.4.1</span></header>'
         . $body . '</body></html>';
     exit;
 }
 
-/** نام جدول‌های ربات، از روی همان فایل schema خوانده می‌شود. */
+/** نام جدول‌های ربات از فایل schema خوانده می‌شود. */
 function bot_table_names(): array
 {
     preg_match_all('/CREATE TABLE IF NOT EXISTS (\w+)/', (string) file_get_contents(SB_ROOT . '/src/schema.php'), $m);
     return array_values(array_unique($m[1]));
 }
 
-/** پاک‌سازی کامل جدول‌های ربات؛ فقط جدول‌های خود ربات حذف می‌شوند. */
+/** حذف جدول‌های خود ربات؛ جدول‌های دیگر پایگاه‌داده دست نمی‌خورند. */
 function reset_bot_tables(PDO $pdo): void
 {
     $pdo->exec('SET FOREIGN_KEY_CHECKS=0');
@@ -73,125 +73,317 @@ function reset_bot_tables(PDO $pdo): void
     $pdo->exec('SET FOREIGN_KEY_CHECKS=1');
 }
 
-if (is_installed()) {
-    install_page('نصب انجام شده', '<main><div class="card"><h2>SimorghBot قبلاً نصب شده است</h2>'
-        . '<p class="lead">برای تغییر تنظیمات، فایل config.php را ویرایش کنید. این صفحه دیگر کار نمی‌کند.</p></div></main>');
+
+/** خواندن مقدار متنی فرم، بدون هشدار در برابر ورودی‌های نامعتبر. */
+function install_post(string $name): string
+{
+    $value = $_POST[$name] ?? '';
+    return is_string($value) ? $value : '';
+}
+
+/** وجود config یا قفل نصب یعنی ربات نصب شده است؛ نصب ناقص هم دوباره باز نمی‌شود. */
+function install_already_done(): bool
+{
+    return is_file(SB_ROOT . '/config.php') || is_file(SB_ROOT . '/installed.lock');
+}
+
+/**
+ * کلید راه‌اندازی در فایل install-key.txt، کنار نصب‌کننده، ساخته می‌شود.
+ * این کلید فقط از File Manager هاست خوانده می‌شود و دسترسی وب به آن بسته است.
+ */
+function install_setup_key(): ?string
+{
+    $file = SB_ROOT . '/install-key.txt';
+    if (is_file($file)) {
+        $key = trim((string) @file_get_contents($file));
+        if ($key !== '') {
+            return $key;
+        }
+        // فایل خالی/ناقص (مثلاً قطع شدن ساخت قبلی) نباید نصب‌کننده را برای همیشه قفل کند.
+        $key = bin2hex(random_bytes(16));
+        if (@file_put_contents($file, $key . "\n", LOCK_EX) === strlen($key) + 1) {
+            @chmod($file, 0600);
+            return $key;
+        }
+        return null;
+    }
+    $key = bin2hex(random_bytes(16));
+    $fh = @fopen($file, 'xb');
+    if ($fh === false) {
+        // شاید درخواست هم‌زمان دیگری آن را ساخته باشد.
+        $existing = is_file($file) ? trim((string) @file_get_contents($file)) : '';
+        return $existing !== '' ? $existing : null;
+    }
+    $written = fwrite($fh, $key . "\n");
+    $closed = fclose($fh);
+    @chmod($file, 0600);
+    return $written === strlen($key) + 1 && $closed ? $key : null;
+}
+
+/** توکن CSRF با کوکی double-submit؛ نیازی به Session روی هاست اشتراکی نیست. */
+function install_csrf_token(): string
+{
+    $cookie = $_COOKIE['sb_install_csrf'] ?? '';
+    if (is_string($cookie) && preg_match('/^[a-f0-9]{64}$/', $cookie) === 1) {
+        return $cookie;
+    }
+    $token = bin2hex(random_bytes(32));
+    $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
+    setcookie('sb_install_csrf', $token, [
+        'expires' => time() + 3600,
+        'path' => rtrim(dirname((string) ($_SERVER['SCRIPT_NAME'] ?? '/')), '/') . '/',
+        'secure' => $https,
+        'httponly' => true,
+        'samesite' => 'Strict',
+    ]);
+    $_COOKIE['sb_install_csrf'] = $token;
+    return $token;
+}
+
+function install_csrf_valid(): bool
+{
+    $cookie = $_COOKIE['sb_install_csrf'] ?? '';
+    return is_string($cookie) && $cookie !== '' && hash_equals($cookie, install_post('csrf'));
+}
+
+/** نوشتن امن فایل: ابتدا در فایل موقت، سپس جایگزینی نهایی پس از بررسی کامل نوشتن. */
+function install_write_atomic(string $target, string $content): bool
+{
+    $tmp = $target . '.tmp-' . bin2hex(random_bytes(6));
+    $fh = @fopen($tmp, 'xb');
+    if ($fh === false) {
+        return false;
+    }
+    $written = fwrite($fh, $content);
+    $flushed = fflush($fh);
+    $closed = fclose($fh);
+    @chmod($tmp, 0600);
+    if ($written !== strlen($content) || !$flushed || !$closed || !@rename($tmp, $target)) {
+        @unlink($tmp);
+        return false;
+    }
+    @chmod($target, 0600);
+    return is_file($target);
+}
+
+/** ساخت آدرس پایه‌ی Webhook از روی دامنه و مسیر معتبر؛ به هدر Host به‌تنهایی اعتماد نمی‌شود. */
+function install_base_url(): ?string
+{
+    $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+    if (!$https) {
+        return null;
+    }
+    $host = strtolower(trim((string) ($_SERVER['HTTP_HOST'] ?? '')));
+    if (preg_match('/^(?=.{1,253}$)[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*(?::\d{1,5})?$/', $host) !== 1) {
+        return null;
+    }
+    if (str_contains($host, ':')) {
+        $port = (int) substr($host, strrpos($host, ':') + 1);
+        if ($port < 1 || $port > 65535) {
+            return null;
+        }
+    }
+    $dir = rtrim(dirname((string) ($_SERVER['SCRIPT_NAME'] ?? '')), '/');
+    if ($dir !== '' && (preg_match('#^/[A-Za-z0-9/_.\-]+$#', $dir) !== 1 || str_contains($dir, '..'))) {
+        return null;
+    }
+    return 'https://' . $host . $dir;
+}
+
+if (install_already_done()) {
+    @unlink(SB_ROOT . '/install-key.txt');
+    install_page('نصب انجام شده', '<main><div class="card"><h2>ربات قبلاً نصب شده است</h2>'
+        . '<p class="lead">نصب روی این هاست انجام شده و نصب‌کننده دیگر اجرا نمی‌شود. برای تغییر تنظیمات، فایل config.php را ویرایش کنید.</p></div></main>');
 }
 
 $errors = [];
-$values = ['token' => '', 'admin' => '', 'db_host' => 'localhost', 'db_name' => '', 'db_user' => ''];
+$values = ['admin' => '', 'db_host' => 'localhost', 'db_name' => '', 'db_user' => ''];
 $done = null;
+$setupKey = install_setup_key();
+$csrfToken = install_csrf_token();
+if ($setupKey === null) {
+    $errors[] = 'فایل کلید راه‌اندازی ساخته نشد. در File Manager بررسی کنید پوشه‌ی ربات قابل نوشتن باشد، سپس این صفحه را دوباره باز کنید.';
+}
 
+$installLock = null;
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
-    $values['token'] = trim((string) ($_POST['token'] ?? ''));
-    $values['admin'] = normalize_digits(trim((string) ($_POST['admin'] ?? '')));
-    $values['db_host'] = trim((string) ($_POST['db_host'] ?? 'localhost')) ?: 'localhost';
-    $values['db_name'] = trim((string) ($_POST['db_name'] ?? ''));
-    $values['db_user'] = trim((string) ($_POST['db_user'] ?? ''));
-    $dbPass = (string) ($_POST['db_pass'] ?? '');
-    $resetConfirm = trim((string) ($_POST['reset_confirm'] ?? ''));
+    // دو نصب هم‌زمان نباید با هم تداخل کنند؛ دومی پیام روشن می‌گیرد و چیزی را تغییر نمی‌دهد.
+    if (!is_dir(SB_ROOT . '/storage')) {
+        @mkdir(SB_ROOT . '/storage', 0700, true);
+    }
+    $installLock = @fopen(SB_ROOT . '/storage/install.lock', 'c');
+    if ($installLock === false || !flock($installLock, LOCK_EX | LOCK_NB)) {
+        $errors[] = 'نصب دیگری در حال انجام است؛ چند لحظه صبر کنید و دوباره تلاش کنید.';
+        $installLock = null;
+    } elseif (install_already_done()) {
+        $errors[] = 'ربات قبلاً نصب شده است و نصب‌کننده دیگر اجرا نمی‌شود.';
+    }
+    $botToken = trim(install_post('token'));
+    $values['admin'] = normalize_digits(trim(install_post('admin')));
+    $values['db_host'] = trim(install_post('db_host')) ?: 'localhost';
+    $values['db_name'] = trim(install_post('db_name'));
+    $values['db_user'] = trim(install_post('db_user'));
+    $dbPass = install_post('db_pass');
+    $resetConfirm = trim(install_post('reset_confirm'));
 
-    $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
-        || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
-    $base = ($https ? 'https' : 'http') . '://' . ($_SERVER['HTTP_HOST'] ?? '') . rtrim(dirname($_SERVER['SCRIPT_NAME']), '/');
+    // پیش از هر بررسی یا اتصالی: کلید راه‌اندازی و CSRF باید درست باشند.
+    if ($setupKey === null || !hash_equals($setupKey, trim(install_post('setup_key')))) {
+        $errors[] = 'کلید راه‌اندازی درست نیست. فایل install-key.txt را از File Manager باز کنید و کلید داخل آن را دقیقاً همان‌طور که هست وارد کنید.';
+    }
+    if (!install_csrf_valid()) {
+        $errors[] = 'این درخواست معتبر نیست. صفحه را تازه‌سازی کنید و فرم را دوباره ارسال کنید.';
+    }
 
-    if (!preg_match('/^\d{5,12}:[A-Za-z0-9_-]{30,}$/', $values['token'])) {
-        $errors[] = 'فرمت توکن درست نیست. توکن را از @BotFather کپی کنید.';
+    $base = install_base_url();
+    if ($base === null) {
+        $errors[] = 'نصب باید از آدرس HTTPS دامنه انجام شود؛ تلگرام Webhook را فقط روی آدرس امن می‌پذیرد.';
+    }
+    $base = $base ?? '';
+
+    if (!preg_match('/^\d{5,12}:[A-Za-z0-9_-]{30,}$/', $botToken)) {
+        $errors[] = 'توکن ربات درست وارد نشده است. توکن را از @BotFather کپی و دوباره وارد کنید.';
     }
     if (!preg_match('/^\d{5,15}$/', $values['admin'])) {
-        $errors[] = 'شناسه‌ی عددی مدیر را وارد کنید (فقط عدد).';
+        $errors[] = 'شناسه‌ی عددی مدیر اصلی را وارد کنید؛ فقط عدد، بدون @ و فاصله.';
     }
-    if (!preg_match('/^[A-Za-z0-9_]{1,64}$/', $values['db_name']) || !preg_match('/^[A-Za-z0-9_]{1,64}$/', $values['db_user'])) {
-        $errors[] = 'نام پایگاه‌داده و کاربر فقط می‌تواند حروف انگلیسی، عدد و خط زیر داشته باشد.';
+    if (!preg_match('/^[A-Za-z0-9_-]{1,64}$/', $values['db_name']) || !preg_match('/^[A-Za-z0-9_-]{1,64}$/', $values['db_user'])) {
+        $errors[] = 'نام پایگاه‌داده و نام کاربری آن فقط می‌تواند شامل حروف انگلیسی، عدد، خط زیر (_) و خط تیره (-) باشد.';
     }
-    if (!preg_match('/^[A-Za-z0-9._-]{1,128}$/', $values['db_host'])) {
-        $errors[] = 'میزبان پایگاه‌داده نامعتبر است.';
+    $dbHostOnly = $values['db_host'];
+    $dbPort = null;
+    if (preg_match('/^(.+):(\d{1,5})$/', $values['db_host'], $hostMatch) === 1) {
+        $dbHostOnly = $hostMatch[1];
+        $dbPort = (int) $hostMatch[2];
+        if ($dbPort < 1 || $dbPort > 65535) {
+            $errors[] = 'پورت پایگاه‌داده معتبر نیست؛ عددی بین ۱ تا ۶۵۵۳۵ وارد کنید.';
+        }
+    }
+    if (!preg_match('/^[A-Za-z0-9._-]{1,128}$/', $dbHostOnly)) {
+        $errors[] = 'میزبان پایگاه‌داده معتبر نیست. در بیشتر هاست‌های cPanel مقدار localhost درست است.';
     }
     if ($resetConfirm !== '' && $resetConfirm !== 'حذف') {
-        $errors[] = 'برای پاک‌سازی، دقیقاً عبارت «حذف» را بنویسید، یا این فیلد را خالی بگذارید.';
-    }
-    if (!$https) {
-        $errors[] = 'این صفحه باید با آدرس https باز شود. تلگرام فقط آدرس امن را می‌پذیرد.';
+        $errors[] = 'برای پاک‌سازی اطلاعات قبلی، دقیقاً کلمه‌ی «حذف» را بنویسید؛ در غیر این صورت این قسمت را خالی بگذارید.';
     }
 
     $botUsername = '';
     if (!$errors) {
-        $me = tg_raw($values['token'], 'getMe');
+        $me = tg_raw($botToken, 'getMe');
         if (empty($me['ok'])) {
-            $errors[] = 'توکن توسط تلگرام پذیرفته نشد. توکن را دوباره بررسی کنید.';
+            $errors[] = 'تلگرام این توکن را قبول نکرد. توکن ربات را در @BotFather بررسی و دوباره وارد کنید.';
         } else {
             $botUsername = (string) $me['result']['username'];
         }
     }
 
+    // ترتیب امن: اول همه‌ی اعتبارسنجی‌ها و اتصال‌ها، بعد ساخت جدول‌ها و نوشتن config،
+    // و فقط در پایان ثبت Webhook؛ تا تلگرام پیش از آماده شدن ربات آپدیت نفرستد.
     $pdo = null;
     if (!$errors) {
         try {
-            $pdo = new PDO('mysql:host=' . $values['db_host'] . ';dbname=' . $values['db_name'] . ';charset=utf8mb4',
-                $values['db_user'], $dbPass, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+            $dsn = 'mysql:host=' . $dbHostOnly . ($dbPort !== null ? ';port=' . $dbPort : '')
+                . ';dbname=' . $values['db_name'] . ';charset=utf8mb4';
+            $pdo = new PDO($dsn, $values['db_user'], $dbPass,
+                [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_TIMEOUT => 8]);
+            $pdo->query('SELECT 1');
+        } catch (Throwable $e) {
+            error_log('[SimorghBot install] ' . $e->getMessage());
+            $errors[] = 'اتصال به پایگاه‌داده برقرار نشد. نام کامل پایگاه‌داده، نام کاربری و رمز آن را با اطلاعات cPanel تطبیق دهید.';
+            $pdo = null;
+        }
+    }
+
+    // پیش از هر کار مخربی مطمئن می‌شویم پوشه‌ی ربات قابل نوشتن است.
+    if (!$errors) {
+        $probe = SB_ROOT . '/.install-probe-' . bin2hex(random_bytes(6));
+        $fh = @fopen($probe, 'xb');
+        $probeOk = $fh !== false && fwrite($fh, 'ok') === 2;
+        if ($fh !== false) {
+            $probeOk = fclose($fh) && $probeOk;
+        }
+        if (!$probeOk || !@unlink($probe)) {
+            @unlink($probe);
+            $errors[] = 'پوشه‌ی ربات قابل نوشتن نیست. سطح دسترسی پوشه را در File Manager بررسی کنید و دوباره تلاش کنید.';
+        }
+    }
+
+    $secret = bin2hex(random_bytes(24));
+    if (!$errors && $pdo !== null) {
+        try {
             if ($resetConfirm === 'حذف') {
                 reset_bot_tables($pdo);
             }
             install_schema($pdo);
-        } catch (Throwable $e) {
-            error_log('[SimorghBot install] ' . $e->getMessage());
-            $errors[] = 'اتصال به پایگاه‌داده یا ساخت جدول‌ها ناموفق بود. نام پایگاه‌داده، کاربر و رمز را بررسی کنید.';
-        }
-    }
-
-    if (!$errors && $pdo !== null) {
-        $secret = bin2hex(random_bytes(24));
-        // ابتدا Webhook ثبت می‌شود؛ اگر ناموفق باشد، هیچ فایل تنظیمات یا قفل نصبی ساخته نمی‌شود.
-        $hook = tg_raw($values['token'], 'setWebhook', [
-            'url' => $base . '/webhook.php',
-            'secret_token' => $secret,
-            'allowed_updates' => json_encode(['message', 'callback_query']),
-            'drop_pending_updates' => 'true',
-        ]);
-        if (empty($hook['ok'])) {
-            error_log('[SimorghBot install] setWebhook: ' . (string) ($hook['description'] ?? ''));
-            $errors[] = 'ثبت آدرس Webhook در تلگرام ناموفق بود. آدرس https و دسترسی هاست را بررسی کنید.';
-        } else {
-            $config = [
-                'bot_token' => $values['token'],
-                'bot_username' => $botUsername,
-                'admin_id' => (int) $values['admin'],
-                'db_host' => $values['db_host'],
-                'db_name' => $values['db_name'],
-                'db_user' => $values['db_user'],
-                'db_pass' => $dbPass,
-                'webhook_secret' => $secret,
-                'app_secret' => bin2hex(random_bytes(32)),
-                'store_name' => '',
-                'webapp_url' => $base,
-            ];
-            $file = SB_ROOT . '/config.php';
-            $tmp = $file . '.tmp';
-            file_put_contents($tmp, "<?php\n// تنظیمات SimorghBot - این فایل را هیچ‌گاه منتشر نکنید\nreturn " . var_export($config, true) . ";\n");
-            @chmod($tmp, 0600);
-            rename($tmp, $file);
-
             $seed = $pdo->prepare('INSERT IGNORE INTO settings (k, v) VALUES (?, ?)');
             foreach ([['bot_username', $botUsername], ['test_limit', '1'],
                       ['payment_card', 'ثبت نشده'], ['payment_owner', 'ثبت نشده']] as [$k, $v]) {
                 $seed->execute([$k, $v]);
             }
-            file_put_contents(SB_ROOT . '/installed.lock', 'installed ' . date('c') . "\n");
-            @chmod(SB_ROOT . '/installed.lock', 0600);
-            $done = ['username' => $botUsername, 'base' => $base,
-                'key' => substr(hash('sha256', $secret), 0, 16)];
+            // نسخه‌ی اسکیمای نصب تازه همین حالا ثبت می‌شود تا نخستین درخواست مهاجرت اضافه اجرا نکند.
+            $pdo->prepare('INSERT INTO settings (k, v) VALUES (?, ?) ON DUPLICATE KEY UPDATE v = VALUES(v)')
+                ->execute(['schema_version', SB_SCHEMA_VERSION]);
+        } catch (Throwable $e) {
+            error_log('[SimorghBot install] ' . $e->getMessage());
+            $errors[] = 'جدول‌های ربات ساخته نشدند. مطمئن شوید کاربر پایگاه‌داده به آن اضافه شده و دسترسی کامل (ALL PRIVILEGES) دارد، سپس دوباره تلاش کنید.';
+        }
+    }
+
+    if (!$errors && $pdo !== null) {
+        $config = [
+            'bot_token' => $botToken,
+            'bot_username' => $botUsername,
+            'admin_id' => (int) $values['admin'],
+            'db_host' => $dbHostOnly,
+            'db_port' => $dbPort,
+            'db_name' => $values['db_name'],
+            'db_user' => $values['db_user'],
+            'db_pass' => $dbPass,
+            'webhook_secret' => $secret,
+            'app_secret' => bin2hex(random_bytes(32)),
+            'store_name' => '',
+            'webapp_url' => $base,
+        ];
+        $configContent = "<?php\n// تنظیمات SimorghBot — این فایل حاوی اطلاعات محرمانه است؛ آن را در اختیار دیگران نگذارید.\nreturn "
+            . var_export($config, true) . ";\n";
+        if (!install_write_atomic(SB_ROOT . '/config.php', $configContent)) {
+            $errors[] = 'فایل تنظیمات ساخته نشد. قابل نوشتن بودن پوشه‌ی ربات را بررسی کنید و دوباره تلاش کنید.';
+        } elseif (!install_write_atomic(SB_ROOT . '/installed.lock', 'installed ' . date('c') . "\n")) {
+            // config نوشته شده و نصب از این لحظه «انجام‌شده» حساب می‌شود تا قابل تصرف نباشد.
+            $errors[] = 'فایل قفل نصب ساخته نشد، اما config.php ایجاد شده است. '
+                . 'فایل installed.lock را دستی در پوشه‌ی ربات بسازید و سپس install.php را حذف کنید.';
+        } else {
+            // Webhook آخرین قدم است؛ ربات و پایگاه‌داده آماده‌اند و تازه حالا تلگرام آپدیت می‌فرستد.
+            $hook = tg_raw($botToken, 'setWebhook', [
+                'url' => $base . '/webhook.php',
+                'secret_token' => $secret,
+                'allowed_updates' => json_encode(['message', 'callback_query']),
+                'drop_pending_updates' => 'true',
+            ]);
+            if (empty($hook['ok'])) {
+                error_log('[SimorghBot install] setWebhook: ' . (string) ($hook['description'] ?? ''));
+                // نصب ناتمام نباید قفل شود؛ config و قفل برداشته می‌شوند تا پس از رفع مشکل دوباره تلاش شود.
+                @unlink(SB_ROOT . '/config.php');
+                @unlink(SB_ROOT . '/installed.lock');
+                $errors[] = 'ثبت Webhook در تلگرام انجام نشد. فعال بودن SSL دامنه و در دسترس بودن هاست را بررسی کنید و دوباره تلاش کنید.';
+            } else {
+                $keyRemoved = @unlink(SB_ROOT . '/install-key.txt');
+                $done = ['username' => $botUsername, 'base' => $base,
+                    'key' => substr(hash('sha256', $secret), 0, 16),
+                    'key_removed' => $keyRemoved];
+            }
         }
     }
 }
 
 if ($done !== null) {
-    install_page('نصب انجام شد', '<main><div class="card ok"><h2>نصب با موفقیت انجام شد</h2>'
-        . '<p class="lead">ربات <a href="https://t.me/' . h($done['username']) . '">@' . h($done['username']) . '</a> آماده است.</p>'
-        . '<ul><li>در تلگرام به ربات بروید و <b>/start</b> را بفرستید.</li>'
-        . '<li>با حساب مدیر، شماره کارت و پلن‌ها را از پنل مدیریت ثبت کنید.</li>'
-        . '<li>مینی‌اپ: <a href="' . h($done['base']) . '/miniapp.php">' . h($done['base']) . '/miniapp.php</a></li>'
-        . '<li>بررسی سلامت: <a href="' . h($done['base']) . '/selftest.php?key=' . h($done['key']) . '">selftest.php</a></li>'
-        . '<li><b>پس از اطمینان، فایل install.php را از هاست حذف کنید.</b></li></ul></div></main>');
+    install_page('نصب انجام شد', '<main><div class="card ok"><h2>نصب کامل شد</h2>'
+        . '<p class="lead">ربات شما، <a href="https://t.me/' . h($done['username']) . '">@' . h($done['username']) . '</a> ، آماده‌ی استفاده است.</p>'
+        . '<ul><li>در تلگرام ربات را باز کنید و دستور <b>/start</b> را بفرستید.</li>'
+        . '<li>با همان حساب مدیر اصلی وارد پنل مدیریت شوید و شماره کارت، صاحب کارت و پلن‌ها را ثبت کنید.</li>'
+        . '<li>آدرس مینی‌اپ: <a href="' . h($done['base']) . '/miniapp.php">' . h($done['base']) . '/miniapp.php</a></li>'
+        . '<li>صفحه‌ی بررسی سلامت: <a href="' . h($done['base']) . '/selftest.php?key=' . h($done['key']) . '">selftest.php</a></li>'
+        . ($done['key_removed'] ? '' : '<li><b>فایل install-key.txt را از File Manager حذف کنید.</b></li>')
+        . '<li><b>در پایان، فایل install.php را هم از هاست حذف کنید.</b></li></ul></div></main>');
 }
 
 $errHtml = '';
@@ -199,7 +391,7 @@ if ($errors) {
     $errHtml = '<div class="err">' . implode('<br>', array_map('h', $errors)) . '</div>';
 }
 
-/** یک فیلد فرم؛ رمز هیچ‌وقت دوباره در صفحه نوشته نمی‌شود. */
+/** ساخت فیلد فرم؛ مقدار فیلدهای رمز هیچ‌وقت دوباره در صفحه نمایش داده نمی‌شود. */
 $field = static function (string $name, string $label, string $hint, string $type = 'text', string $cls = '') use (&$values): string {
     $val = $type === 'password' ? '' : h($values[$name] ?? '');
     return '<div class="f"><label><span>' . h($label) . '</span><em>' . h($hint) . '</em></label>'
@@ -216,18 +408,24 @@ install_page('نصب SimorghBot', '<main>'
     . '<div class="st"><i>۴</i>پایان</div></nav>'
     . $errHtml
     . '<form id="install" method="post" novalidate>'
-    . '<section class="card"><h2>ربات تلگرام</h2><p class="lead">توکن را از @BotFather و شناسه‌ی عددی مدیر را از @userinfobot بگیرید.</p>'
-    . $field('token', 'توکن ربات', 'مثال: 123456789:AAHxxxxxxxxxxxx', 'text', 'ltr')
-    . $field('admin', 'شناسه‌ی عددی مدیر', 'مثال: 6125199433', 'text', 'ltr')
+    . '<input type="hidden" name="csrf" value="' . h($csrfToken) . '">'
+    . '<section class="card"><h2>کلید راه‌اندازی</h2><p class="lead">این کلید ثابت می‌کند نصب را صاحب هاست انجام می‌دهد. در cPanel وارد '
+    . '<b>File Manager</b> شوید، در پوشه‌ی ربات فایل <b>install-key.txt</b> را باز کنید و کلید داخل آن را اینجا وارد کنید. '
+    . 'این فایل از طریق اینترنت خوانده نمی‌شود و پس از نصب حذف خواهد شد.</p>'
+    . $field('setup_key', 'کلید راه‌اندازی', 'داخل فایل install-key.txt', 'password', 'ltr')
     . '</section>'
-    . '<section class="card"><h2>پایگاه‌داده</h2><p class="lead">پیش از نصب، در cPanel یک MySQL Database و کاربر آن را بسازید و دسترسی کامل بدهید.</p>'
+    . '<section class="card"><h2>ربات تلگرام</h2><p class="lead">توکن ربات را از @BotFather بگیرید. شناسه‌ی عددی مدیر اصلی هم با @userinfobot مشخص می‌شود.</p>'
+    . $field('token', 'توکن ربات', 'مثال: 123456789:AAHxxxxxxxxxxxx', 'password', 'ltr')
+    . $field('admin', 'شناسه‌ی عددی مدیر اصلی', 'مثال: 123456789', 'text', 'ltr')
+    . '</section>'
+    . '<section class="card"><h2>پایگاه‌داده</h2><p class="lead">اگر هنوز پایگاه‌داده نساخته‌اید، اول در cPanel از بخش MySQL Databases آن را بسازید، یک کاربر به آن اضافه کنید و دسترسی کامل بدهید. نام‌ها را دقیقاً همان‌طور که cPanel نشان می‌دهد وارد کنید.</p>'
     . $field('db_host', 'میزبان پایگاه‌داده', 'مثال: localhost', 'text', 'ltr')
     . $field('db_name', 'نام پایگاه‌داده', 'مثال: cpuser_simorgh', 'text', 'ltr')
     . $field('db_user', 'نام کاربری پایگاه‌داده', 'مثال: cpuser_simorgh', 'text', 'ltr')
     . $field('db_pass', 'رمز پایگاه‌داده', 'رمز کاربر پایگاه‌داده', 'password', 'ltr')
-    . $field('reset_confirm', 'پاک‌سازی اطلاعات قبلی (اختیاری)', 'فقط برای نصب تازه: حذف', 'text', 'ltr')
-    . '<div class="tip">برای حذف کامل اطلاعات قبلی ربات، عبارت <b>حذف</b> را بنویسید. فقط جدول‌های SimorghBot پاک می‌شوند و این کار برگشت‌پذیر نیست؛ پیش از آن از پشتیبان مطمئن شوید.</div>'
-    . '<div class="tip">نام کامل پایگاه‌داده معمولاً به شکل <b>نام‌کاربری_نام‌دلخواه</b> است.</div>'
+    . $field('reset_confirm', 'پاک‌سازی اطلاعات قبلی (اختیاری)', 'برای حذف کامل بنویسید: حذف', 'text', 'ltr')
+    . '<div class="tip"><b>توجه:</b> اگر کلمه‌ی <b>حذف</b> را بنویسید، همه‌ی اطلاعات قبلی ربات پاک می‌شود و برگشتی ندارد. فقط وقتی این کار را انجام دهید که از اطلاعات فعلی نسخه‌ی پشتیبان دارید. در نصب تازه، این قسمت را خالی بگذارید.</div>'
+    . '<div class="tip">نام پایگاه‌داده در cPanel معمولاً با پیشوند نام کاربری هاست ساخته می‌شود؛ مثلاً <b>cpuser_simorgh</b>.</div>'
     . '</section>'
     . '</form></main>'
-    . '<div class="bar"><button type="submit" form="install">بررسی و نصب</button></div>');
+    . '<div class="bar"><button type="submit" form="install">شروع نصب</button></div>');

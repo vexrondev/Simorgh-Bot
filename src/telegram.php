@@ -13,19 +13,40 @@ function tg_raw(string $token, string $method, array $params = []): array
         return skip_blank_send($method);
     }
     if (!function_exists('curl_init')) {
-        throw new RuntimeException('افزونه‌ی curl روی هاست فعال نیست.');
+        throw new RuntimeException('افزونهٔ cURL روی هاست فعال نیست.');
     }
-    $ch = curl_init('https://api.telegram.org/bot' . $token . '/' . $method);
-    curl_setopt_array($ch, [
-        CURLOPT_POST => true,
-        CURLOPT_POSTFIELDS => array_filter($params, static fn($v) => $v !== null),
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_TIMEOUT => 25,
-    ]);
-    $raw = curl_exec($ch);
-    curl_close($ch);
-    $data = is_string($raw) ? json_decode($raw, true) : null;
-    return is_array($data) ? $data : ['ok' => false, 'description' => 'پاسخ نامعتبر از تلگرام'];
+    $data = ['ok' => false, 'description' => 'پاسخ تلگرام نامعتبر بود.'];
+    // تلاش مجدد محدود برای 429 (با احترام به retry_after) و خطاهای گذرای شبکه/سرور.
+    for ($attempt = 0; $attempt < 3; $attempt++) {
+        $ch = curl_init('https://api.telegram.org/bot' . $token . '/' . $method);
+        curl_setopt_array($ch, [
+            CURLOPT_POST => true,
+            CURLOPT_POSTFIELDS => array_filter($params, static fn($v) => $v !== null),
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT => 25,
+        ]);
+        $raw = curl_exec($ch);
+        $curlError = curl_errno($ch);
+        $httpCode = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+        $decoded = is_string($raw) ? json_decode($raw, true) : null;
+        $data = is_array($decoded) ? $decoded : ['ok' => false, 'description' => 'پاسخ تلگرام نامعتبر بود.'];
+        if (!empty($data['ok']) || $attempt === 2) {
+            break;
+        }
+        $errorCode = (int) ($data['error_code'] ?? 0);
+        if ($errorCode === 429 || $httpCode === 429) {
+            $retryAfter = (int) ($data['parameters']['retry_after'] ?? 1);
+            sleep(max(1, min($retryAfter, 10)));
+            continue;
+        }
+        if ($curlError !== 0 || $httpCode >= 500 || !is_array($decoded)) {
+            sleep($attempt + 1);
+            continue;
+        }
+        break;
+    }
+    return $data;
 }
 
 function tg(string $method, array $params = []): array
@@ -71,9 +92,26 @@ function is_benign_telegram_error(string $description): bool
 function report_telegram_failure(string $method, string $description): void
 {
     static $sending = false;
+    static $reported = [];
     error_log('[SimorghBot] ' . $method . ': ' . $description);
     if ($sending || is_benign_telegram_error($description)) {
         return;
+    }
+    // خطای یکسان حداکثر هر ۱۰ دقیقه یک بار گزارش می‌شود تا مدیر اسپم نشود.
+    $throttleKey = 'tg_fail_' . substr(hash('sha256', $method . '|' . $description), 0, 16);
+    if (isset($reported[$throttleKey])) {
+        return;
+    }
+    $reported[$throttleKey] = true;
+    try {
+        if (is_installed() && (int) setting_get($throttleKey, '0') > time() - 600) {
+            return;
+        }
+        if (is_installed()) {
+            setting_set($throttleKey, (string) time());
+        }
+    } catch (Throwable $e) {
+        // نبود پایگاه داده نباید گزارش خطا را متوقف کند.
     }
     if (report_chat() !== '') {
         $sending = true;
@@ -90,7 +128,7 @@ function report_telegram_failure(string $method, string $description): void
         if ($admin > 0) {
             tg_raw((string) cfg('bot_token'), 'sendMessage', [
                 'chat_id' => $admin,
-                'text' => 'خطای تلگرام' . "\n" . $method . ': ' . mb_substr($description, 0, 300),
+                'text' => '⚠️ خطای تلگرام' . "\n" . $method . ': ' . mb_substr($description, 0, 300),
             ]);
         }
     } finally {
@@ -108,14 +146,102 @@ function send_text(int $chatId, string $text, ?string $markup = null, ?int $thre
     if ($markup !== null && strpos($text, RULE) === false) {
         $text .= "\n" . RULE;
     }
-    return tg('sendMessage', [
-        'chat_id' => $chatId,
-        'text' => $text,
-        'parse_mode' => 'HTML',
-        'disable_web_page_preview' => 'true',
-        'reply_markup' => $markup,
-        'message_thread_id' => $threadId,
-    ]);
+    // متن بلندتر از سقف تلگرام (۴۰۹۶ نویسه) تکه‌تکه فرستاده می‌شود؛ دکمه‌ها روی تکه‌ی آخر می‌آیند.
+    $chunks = tg_text_chunks($text);
+    $result = ['ok' => false, 'description' => 'skipped: empty text'];
+    foreach ($chunks as $i => $chunk) {
+        $result = tg('sendMessage', [
+            'chat_id' => $chatId,
+            'text' => $chunk,
+            'parse_mode' => 'HTML',
+            'disable_web_page_preview' => 'true',
+            'reply_markup' => $i === count($chunks) - 1 ? $markup : null,
+            'message_thread_id' => $threadId,
+        ]);
+        if (empty($result['ok'])) {
+            return $result;
+        }
+    }
+    return $result;
+}
+
+/** متن HTML را به تکه‌های زیر سقف تلگرام می‌شکند و تگ‌های باز را در هر تکه می‌بندد و دوباره باز می‌کند. */
+function tg_text_chunks(string $text, int $limit = 3900): array
+{
+    if (mb_strlen($text) <= $limit) {
+        return [$text];
+    }
+    $chunks = [];
+    $current = '';
+    $lines = preg_split('/(?<=\n)/u', $text);
+    foreach (is_array($lines) ? $lines : [$text] as $line) {
+        while (mb_strlen($line) > $limit) {
+            $cut = tg_safe_cut($line, $limit);
+            if ($current !== '') {
+                $chunks[] = $current;
+                $current = '';
+            }
+            $chunks[] = mb_substr($line, 0, $cut);
+            $line = mb_substr($line, $cut);
+        }
+        if ($current !== '' && mb_strlen($current) + mb_strlen($line) > $limit) {
+            $chunks[] = $current;
+            $current = '';
+        }
+        $current .= $line;
+    }
+    if ($current !== '') {
+        $chunks[] = $current;
+    }
+    // بستن تگ‌های باز در پایان هر تکه و باز کردن دوباره در تکه‌ی بعد.
+    $open = [];
+    foreach ($chunks as $i => $chunk) {
+        $prefix = implode('', $open);
+        if (preg_match_all('/<(\/?)(b|strong|i|em|u|s|strike|del|code|pre|a|blockquote|span|tg-spoiler)(\s[^>]*)?>/i', $chunk, $tags, PREG_SET_ORDER)) {
+            foreach ($tags as $tag) {
+                if ($tag[1] === '/') {
+                    for ($j = count($open) - 1; $j >= 0; $j--) {
+                        if (preg_match('/^<' . preg_quote($tag[2], '/') . '(\s|>)/i', $open[$j]) === 1) {
+                            array_splice($open, $j, 1);
+                            break;
+                        }
+                    }
+                } else {
+                    $open[] = $tag[0];
+                }
+            }
+        }
+        $suffix = '';
+        foreach (array_reverse($open) as $tag) {
+            if (preg_match('/^<([a-z-]+)/i', $tag, $m) === 1) {
+                $suffix .= '</' . $m[1] . '>';
+            }
+        }
+        $chunks[$i] = $prefix . $chunk . $suffix;
+    }
+    return $chunks;
+}
+
+/** نقطه‌ی برش امن: وسط تگ یا موجودیت HTML بریده نمی‌شود. */
+function tg_safe_cut(string $text, int $limit): int
+{
+    $cut = $limit;
+    $head = mb_substr($text, 0, $cut);
+    $lastOpen = mb_strrpos($head, '<');
+    $lastClose = mb_strrpos($head, '>');
+    if ($lastOpen !== false && ($lastClose === false || $lastOpen > $lastClose)) {
+        $cut = $lastOpen;
+    }
+    $head = mb_substr($text, 0, $cut);
+    $lastAmp = mb_strrpos($head, '&');
+    $lastSemi = mb_strrpos($head, ';');
+    if ($lastAmp !== false && ($lastSemi === false || $lastAmp > $lastSemi) && $cut - $lastAmp < 12) {
+        $cut = $lastAmp;
+    }
+    if ($cut <= 0) {
+        $cut = $limit;
+    }
+    return $cut;
 }
 
 /** کیبورد پایین صفحه را پنهان می‌کند (با یک پیام کوتاه که بلافاصله حذف می‌شود). */
@@ -153,12 +279,14 @@ function copy_message(int $toChat, int $fromChat, int $messageId, ?string $marku
     ]);
 }
 
-function delete_message(int $chatId, int $messageId): void
+function delete_message(int $chatId, int $messageId): bool
 {
-    // پیامی که قبلاً حذف شده یا ارسال نشده، خطا نیست؛ بی‌صدا نادیده گرفته می‌شود.
-    if ($messageId > 0) {
-        tg_raw((string) cfg('bot_token'), 'deleteMessage', ['chat_id' => $chatId, 'message_id' => $messageId]);
+    // پیامی که قبلاً حذف شده یا ارسال نشده، خطا نیست؛ نتیجه برای بررسی حذف پیام‌های حساس برگردانده می‌شود.
+    if ($messageId <= 0) {
+        return false;
     }
+    $r = tg_raw((string) cfg('bot_token'), 'deleteMessage', ['chat_id' => $chatId, 'message_id' => $messageId]);
+    return !empty($r['ok']);
 }
 
 function answer_cb(string $callbackId, string $text = ''): void
@@ -171,6 +299,11 @@ function is_member(int $uid): bool
 {
     foreach (rows('SELECT channel FROM force_join ORDER BY id') as $row) {
         $chat = trim((string) $row['channel']);
+        // لینک دعوت (t.me/+… یا t.me/joinchat/…) شناسه‌ی کانال نیست و عضویت با آن
+        // قابل بررسی نیست؛ چنین ردیفی نباید کاربر را برای همیشه قفل کند.
+        if (preg_match('#^(https?://)?t\.me/(\+|joinchat/)#', $chat) === 1) {
+            continue;
+        }
         if (strpos($chat, 'https://t.me/') === 0) {
             $chat = '@' . trim(substr($chat, strlen('https://t.me/')), '/');
         }
@@ -178,8 +311,10 @@ function is_member(int $uid): bool
             $chat = '@' . $chat;
         }
         $r = tg('getChatMember', ['chat_id' => $chat, 'user_id' => $uid]);
-        $status = $r['result']['status'] ?? '';
-        if (empty($r['ok']) || in_array($status, ['left', 'kicked'], true)) {
+        $status = (string) ($r['result']['status'] ?? '');
+        $member = in_array($status, ['creator', 'administrator', 'member'], true)
+            || ($status === 'restricted' && !empty($r['result']['is_member']));
+        if (empty($r['ok']) || !$member) {
             return false;
         }
     }

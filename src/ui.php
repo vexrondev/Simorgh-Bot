@@ -146,12 +146,14 @@ function back_row(string $callback = 'back_main', string $label = '‹ بازگ�
 }
 
 /** صفحه‌ی جدید را می‌فرستد و صفحه‌ی قبلی (پیامی که دکمه روی آن زده شده) را حذف می‌کند. */
-function screen(int $chat, ?int $oldMessageId, string $text, ?string $markup = null): void
+function screen(int $chat, ?int $oldMessageId, string $text, ?string $markup = null): bool
 {
-    send_text($chat, $text, $markup);
-    if ($oldMessageId !== null && $oldMessageId > 0) {
+    $result = send_text($chat, $text, $markup);
+    // صفحه‌ی قبلی فقط وقتی حذف می‌شود که صفحه‌ی جدید واقعاً ارسال شده باشد.
+    if (!empty($result['ok']) && $oldMessageId !== null && $oldMessageId > 0) {
         delete_message($chat, $oldMessageId);
     }
+    return !empty($result['ok']);
 }
 
 /**
@@ -160,8 +162,9 @@ function screen(int $chat, ?int $oldMessageId, string $text, ?string $markup = n
  */
 function screen_edit(int $chat, ?int $oldMessageId, string $text, ?string $markup = null): void
 {
-    if ($oldMessageId === null || $oldMessageId <= 0) {
-        send_text($chat, $text, $markup);
+    if ($oldMessageId === null || $oldMessageId <= 0 || mb_strlen($text) > 3900) {
+        // متن بلند با ویرایش جا نمی‌شود؛ پیام تازه (تکه‌تکه) فرستاده می‌شود.
+        screen($chat, $oldMessageId, $text, $markup);
         return;
     }
     $params = ['chat_id' => $chat, 'message_id' => $oldMessageId, 'text' => $text, 'parse_mode' => 'HTML'];
@@ -178,6 +181,7 @@ function screen_edit(int $chat, ?int $oldMessageId, string $text, ?string $marku
 /** تقسیم فهرست به صفحه‌ها. برمی‌گرداند: [آیتم‌های صفحه، شماره‌ی صفحه، تعداد کل صفحه‌ها] */
 function paginate(array $items, int $page, int $perPage): array
 {
+    $perPage = max(1, $perPage);
     $pages = max(1, (int) ceil(count($items) / $perPage));
     $page = min(max(0, $page), $pages - 1);
     return [array_slice($items, $page * $perPage, $perPage), $page, $pages];
@@ -188,10 +192,10 @@ function page_row(string $prefix, int $page, int $pages): array
 {
     $row = [];
     if ($page > 0) {
-        $row[] = btn('صفحه‌ی قبل', $prefix . ($page - 1), 'primary');
+        $row[] = btn('‹ قبلی', $prefix . ($page - 1), 'primary');
     }
     if ($page < $pages - 1) {
-        $row[] = btn('صفحه‌ی بعد', $prefix . ($page + 1), 'primary');
+        $row[] = btn('بعدی ›', $prefix . ($page + 1), 'primary');
     }
     return $row;
 }
@@ -236,8 +240,8 @@ function menu_style(): string
 }
 
 /**
- * آدرس مینی‌اپ. با شناسه‌ی کاربر، یک توکن ورود امضاشده (۷ روز) به آدرس اضافه می‌شود تا
- * با یک بار زدن دکمه، کاربر مستقیم داخل مینی‌اپ و وارد حساب خودش شود.
+ * آدرس مینی‌اپ. با شناسه‌ی کاربر، یک توکن ورود امضاشده‌ی کوتاه‌عمر (۱۵ دقیقه) به آدرس
+ * اضافه می‌شود تا با یک بار زدن دکمه، کاربر مستقیم داخل مینی‌اپ و وارد حساب خودش شود.
  */
 function miniapp_url(?int $uid = null): string
 {
@@ -245,8 +249,9 @@ function miniapp_url(?int $uid = null): string
     if ($base === '') {
         return '';
     }
-    $url = rtrim($base, '/') . '/miniapp.php';
-    return $uid === null ? $url : $url . '?t=' . auth_sign('login', $uid, time() + 7 * 86400);
+    // پارامتر نسخه جلوی کش شدن صفحه‌ی قدیمی در WebView تلگرام را می‌گیرد.
+    $url = rtrim($base, '/') . '/miniapp.php?v=' . SB_VERSION;
+    return $uid === null ? $url : $url . '&t=' . auth_sign('login', $uid, time() + 900);
 }
 
 /**
@@ -312,7 +317,7 @@ function reply_menu_markup(int $uid): string
         $out[] = $line;
     }
     return json_encode(['keyboard' => $out, 'resize_keyboard' => true, 'is_persistent' => false,
-        'input_field_placeholder' => 'یک گزینه را انتخاب کنید'],
+        'input_field_placeholder' => 'گزینه‌ای را انتخاب کنید'],
         JSON_UNESCAPED_UNICODE);
 }
 
@@ -335,11 +340,11 @@ function home_text(string $name): string
     $store = store_name();
     $custom = setting_get('welcome_text', '');
     if ($custom !== '') {
-        return str_replace(['{name}', '{store}'], [h($name), h($store)], h($custom));
+        return str_replace(['{name}', '{store}'], [h($name), h($store)], $custom);
     }
     return '<b>' . h($store) . '</b>' . "\n\n" .
         'سلام ' . h($name) . '، به ' . h($store) . "\u{200F}" . ' خوش آمدید.' . "\n" .
-        'از منوی زیر می‌توانید پلن خریداری کنید، سرویس‌های خود را مشاهده کنید و حساب خود را مدیریت کنید.';
+        'از منوی زیر می‌توانید پنل بخرید، پنل‌هایتان را ببینید و موجودی کیف پول را مدیریت کنید.';
 }
 
 function cancel_markup(string $callback = 'cancel_action'): string
@@ -352,9 +357,6 @@ function back_markup(string $callback = 'back_main'): string
     return kb([back_row($callback)]);
 }
 
-/** لینک گروه گزارش‌ها (قابل تغییر از تنظیمات). */
-const REPORT_DEFAULT_LINK = 'https://t.me/+gA6GwXod09dlYjJk';
-
 /**
  * متن ثابت گزارش ربات. این متن در کد تعریف شده و برای همه‌ی مدیران یکسان است؛
  * هیچ بخشی از پنل امکان تغییر آن را ندارد.
@@ -362,26 +364,23 @@ const REPORT_DEFAULT_LINK = 'https://t.me/+gA6GwXod09dlYjJk';
 function report_text(): string
 {
     return implode("\n", [
-        '<b>📢 گزارش ربات</b>',
-        '<blockquote>گزارش و پیشنهاد شما به بهبود کیفیت خدمات این ربات کمک می‌کند.</blockquote>',
-        '<blockquote><b>🐞 گزارش خطا</b>' . "\n" .
-            'اگر در عملکرد ربات با مشکل یا خطا مواجه شدید، لطفاً موضوع را برای بررسی به ما اطلاع دهید.</blockquote>',
-        '<blockquote><b>🚨 خطاهای جدی</b>' . "\n" .
-            'در صورت مشاهده‌ی خطای جدی یا رفتار غیرعادی، گزارش خود را در اسرع وقت ارسال کنید تا موضوع بررسی و رفع شود.</blockquote>',
+        '<b>📢 گزارش و پیشنهاد</b>',
+        '<blockquote>اگر جایی از ربات درست کار نمی‌کند یا پیشنهادی برای بهتر شدنش دارید، همین‌جا بگویید.</blockquote>',
+        '<blockquote><b>🐞 گزارش باگ و مشکلات</b>' . "\n" .
+            'چه اتفاقی افتاد و کجا؟ هرچه دقیق‌تر بنویسید، سریع‌تر بررسی می‌شود. گزارش‌ها را در گروه سیمرغ‌بات مطرح کنید:' . "\n" .
+            '👥 <a href="https://t.me/SimorghBotGroup">@SimorghBotGroup</a></blockquote>',
+        '<blockquote><b>🚨 خطای جدی</b>' . "\n" .
+            'اگر خطای جدی یا رفتار غیرعادی دیدید، همان لحظه در گروه گزارش کنید تا زودتر رفع شود.</blockquote>',
         '<blockquote><b>💡 پیشنهاد و ایده</b>' . "\n" .
-            'اگر پیشنهادی برای افزودن قابلیت جدید یا بهبود عملکرد ربات دارید، نظر شما برای ما ارزشمند است.</blockquote>',
-        '<blockquote><b>🎧 راهنمایی و پشتیبانی</b>' . "\n" .
-            'برای دریافت راهنمایی یا کمک بیشتر، از طریق «مرکز پشتیبانی» ربات با تیم ما در ارتباط باشید.</blockquote>',
-        '<blockquote><b>📩 ارسال گزارش و پیشنهاد</b>' . "\n" .
-            'برای ثبت گزارش، پیشنهاد یا درخواست راهنمایی، لطفاً در <b>گروه سیمرغ</b> پیام بگذارید.</blockquote>',
+            'ایده‌ای برای قابلیت تازه یا بهتر شدن ربات دارید؟ در گروه برایمان بنویسید.</blockquote>',
+        '<blockquote><b>📣 کانال سیمرغ</b>' . "\n" .
+            'از تازه‌ترین اخبار، به‌روزرسانی‌ها و آموزش‌های سیمرغ در کانال ما باخبر شوید:' . "\n" .
+            '📢 <a href="https://t.me/SimorghFree">@SimorghFree</a></blockquote>',
+        '<blockquote><b>🎧 پشتیبانی</b>' . "\n" .
+            'برای راهنمایی، از «مرکز پشتیبانی» ربات پیام بدهید.</blockquote>',
     ]);
 }
 
-/** لینک ثابت گروه سیمرغ. */
-function report_link(): string
-{
-    return REPORT_DEFAULT_LINK;
-}
 
 /**
  * نمایش مشخصات پنل در تلگرام. هر فیلد در سطری جدا می‌آید: عنوان فارسی و زیر آن مقدار
@@ -405,4 +404,49 @@ function panel_details_html(string $details): string
         $blocks[] = '<b>' . h($label) . '</b>' . "\n" . '<code>' . "\u{2066}" . h($value) . "\u{2069}" . '</code>';
     }
     return implode("\n\n", $blocks);
+}
+
+/** تنظیمات برندینگ و لودینگ مینی‌اپ با پیش‌فرض‌های حرفه‌ای. */
+function brand_config(): array
+{
+    $anim = (string) setting_get('brand_animation', 'dots');
+    if (!in_array($anim, ['spinner', 'pulse', 'bar', 'dots'], true)) {
+        $anim = 'dots';
+    }
+    $theme = (string) setting_get('brand_theme', 'auto');
+    if (!in_array($theme, ['auto', 'light', 'dark'], true)) {
+        $theme = 'auto';
+    }
+    $title = trim((string) setting_get('brand_title', ''));
+    $subtitle = trim((string) setting_get('brand_subtitle', ''));
+    return [
+        'title' => $title !== '' ? $title : 'در حال آماده‌سازی فروشگاه…',
+        'subtitle' => $subtitle !== '' ? $subtitle : 'اتصال امن به فروشگاه',
+        'animation' => $anim,
+        'theme' => $theme,
+        'min_splash' => max(0, min(5000, (int) setting_get('brand_min_splash', '500'))),
+        'show_progress' => setting_get('brand_show_progress', '1') !== '0',
+        'logo_file' => trim((string) setting_get('brand_logo_file', '')),
+    ];
+}
+
+/** لوگوی برند به‌صورت data URI؛ اگر لوگوی سفارشی نباشد، لوگوی پیش‌فرض سیمرغ. */
+function brand_logo_data_uri(): string
+{
+    $cfg = brand_config();
+    $candidates = [];
+    if ($cfg['logo_file'] !== '' && preg_match('/^[A-Za-z0-9._-]+$/', $cfg['logo_file']) === 1) {
+        $candidates[] = SB_ROOT . '/storage/brand/' . $cfg['logo_file'];
+    }
+    $candidates[] = SB_ROOT . '/assets/simorgh.jpg';
+    foreach ($candidates as $file) {
+        if (is_file($file) && filesize($file) > 0 && filesize($file) <= 2097152) {
+            $mime = function_exists('mime_content_type') ? (string) mime_content_type($file) : '';
+            if (!in_array($mime, ['image/png', 'image/jpeg', 'image/webp'], true)) {
+                $mime = 'image/jpeg';
+            }
+            return 'data:' . $mime . ';base64,' . base64_encode((string) file_get_contents($file));
+        }
+    }
+    return '';
 }
